@@ -1,26 +1,242 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Night sky over the river: surfaces step lighter as they come forward */
+  --color-night: #0e1320;
+  --color-night-2: #151c2c;
+  --color-night-3: #1f2839;
+  --color-pearl: #ffffff;
+  --color-pearl-2: #f3f4f6;
+  --color-mist: #a3abb9;
+  /* Champagne is reserved for primary actions and prices */
+  --color-champagne: #cdb185;
+  --color-champagne-2: #dcc49c;
+  /* Amber marks sunset and limited availability */
+  --color-amber: #e8a95a;
+  --color-rose: #e48a85;
+  --color-jade: #6fbf9a;
+
+  --font-display: var(--font-bodoni);
+  --font-sans: var(--font-instrument);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  --site-header-height: 4rem;
+  scrollbar-gutter: stable;
+}
+
+html:has(#quick-book-calendar[open], #quick-book-guests[open]) {
+  overflow: hidden;
+}
+
+@media (width < 64rem) {
+  html:has(#mobile-nav) {
+    overflow: hidden;
+  }
+}
+
+@media (width >= 64rem) {
+  html {
+    --site-header-height: 5rem;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-night);
+  color: var(--color-pearl);
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-champagne);
+  color: var(--color-night);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-champagne);
+  outline-offset: 3px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.live-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* The one orchestrated moment: the hero headline settles in as the skyline fades up */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes skyline {
+  from { opacity: 0; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.rise-1 {
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+.rise-2 {
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+.rise-3 {
+  animation: rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+.skyline-in {
+  animation: skyline 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-block {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+    transition:
+      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal-block[data-revealed="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  details[open] .faq-answer {
+    animation: rise 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.booking-success-ring {
+  opacity: 0;
+}
+
+.booking-success-tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes booking-times-reveal {
+    from { opacity: 0.4; }
+    to { opacity: 1; }
+  }
+
+  .booking-times-enter {
+    animation: booking-times-reveal 190ms ease-out both;
+  }
+
+  @keyframes booking-confirmation-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes booking-confirmation-mark {
+    from { opacity: 0; transform: scale(0.88); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes booking-confirmation-tick {
+    from { opacity: 0; stroke-dashoffset: 1; }
+    10% { opacity: 1; }
+    to { opacity: 1; stroke-dashoffset: 0; }
+  }
+
+  @keyframes booking-confirmation-ring {
+    from { opacity: 0; transform: scale(0.91); }
+    30% { opacity: 0.7; }
+    to { opacity: 0; transform: scale(1.21); }
+  }
+
+  .booking-success-mark {
+    animation: booking-confirmation-mark 340ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+  }
+
+  .booking-success-tick {
+    animation: booking-confirmation-tick 540ms cubic-bezier(0.28, 0.65, 0.35, 1) 140ms both;
+  }
+
+  .booking-success-ring {
+    animation: booking-confirmation-ring 700ms ease-out 220ms both;
+  }
+
+  .booking-success-copy {
+    animation: booking-confirmation-enter 450ms ease-out 240ms both;
+  }
+
+  .booking-success-details {
+    animation: booking-confirmation-enter 450ms ease-out 360ms both;
+  }
+
+  #quick-book-calendar[open], #quick-book-guests[open], .booking-month {
+    animation: booking-confirmation-enter 180ms ease-out both;
+  }
+
+  /* Subtle luxury parallax: native compositor scroll-timeline when supported, JS CSS-var fallback otherwise */
+  .parallax-media-track {
+    transform: translate3d(0, var(--parallax-y, 0px), 0) scale(1.12);
+    will-change: transform;
+  }
+
+  .parallax-offset-track {
+    transform: translate3d(0, var(--parallax-y, 0px), 0);
+    will-change: transform;
+  }
+
+  @media (width >= 48rem) {
+    @supports (animation-timeline: view()) {
+      @keyframes parallax-media-shift {
+        from { transform: translate3d(0, -6.5%, 0) scale(1.14); }
+        to { transform: translate3d(0, 6.5%, 0) scale(1.14); }
+      }
+
+      @keyframes parallax-offset-up {
+        from { transform: translate3d(0, 22px, 0); }
+        to { transform: translate3d(0, -22px, 0); }
+      }
+
+      @keyframes parallax-offset-down {
+        from { transform: translate3d(0, -18px, 0); }
+        to { transform: translate3d(0, 18px, 0); }
+      }
+
+      .parallax-media-track[data-parallax="css"] {
+        animation: parallax-media-shift linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+
+      .parallax-offset-track[data-parallax-dir="up"] {
+        animation: parallax-offset-up linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+
+      .parallax-offset-track[data-parallax-dir="down"] {
+        animation: parallax-offset-down linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
