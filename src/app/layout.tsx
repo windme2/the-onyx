@@ -18,13 +18,35 @@ const instrument = Instrument_Sans({
   weight: ["400", "500", "600"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+const defaultTitle = `${restaurant.name} | Rooftop dining on ${restaurant.floor}, Bangkok`;
+const description =
+  "Sunset dinner buffet, an eight-course tasting menu and a rooftop bar sixty-one floors above the Chao Phraya. See live table times and book in under a minute.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: `${restaurant.name} · Rooftop dining on ${restaurant.floor}, Bangkok`,
-    template: `%s · ${restaurant.name} ${restaurant.floor}`,
+    default: defaultTitle,
+    template: `${restaurant.name} | %s`,
   },
-  description:
-    "Sunset dinner buffet, an eight-course tasting menu and a rooftop bar sixty-one floors above the Chao Phraya. See live table times and book in under a minute.",
+  description,
+  applicationName: restaurant.name,
+  openGraph: {
+    type: "website",
+    siteName: restaurant.name,
+    title: defaultTitle,
+    description,
+    locale: "en_GB",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description,
+  },
 };
 
 export const viewport: Viewport = {
