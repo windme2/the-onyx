@@ -108,7 +108,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-4 border-t border-pearl/15 pt-8">
             <div>
               <p className="text-xs font-medium tracking-[0.14em] text-champagne uppercase">Three ways to dine</p>
-              <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">An evening at Onyx</h2>
+              <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">An evening at The Onyx</h2>
             </div>
             <div className="flex flex-wrap items-center gap-6 text-sm">
               <Link

@@ -21,7 +21,7 @@ function readBookings(raw: string): SavedBooking[] {
     const entries: unknown = JSON.parse(raw);
     if (!Array.isArray(entries)) return [];
     return entries.filter((entry): entry is SavedBooking =>
-      typeof entry?.code === "string" && /^ON-[A-F0-9]{12}$/.test(entry.code)
+      typeof entry?.code === "string" && /^(TO|ON)-[A-F0-9]{12}$/.test(entry.code)
       && typeof entry?.managePath === "string" && /^\/reserve\/manage#[\w-]{43}$/.test(entry.managePath),
     );
   } catch {

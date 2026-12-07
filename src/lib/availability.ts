@@ -39,7 +39,7 @@ let database: DatabaseSync | undefined;
 
 function db() {
   if (database) return database;
-  const filename = resolve(/* turbopackIgnore: true */ process.env.ONYX_DB_PATH || ".onyx/reservations.sqlite");
+  const filename = resolve(/* turbopackIgnore: true */ process.env.ONYX_DB_PATH || ".the-onyx/reservations.sqlite");
   mkdirSync(dirname(filename), { recursive: true, mode: 0o700 });
   const connection = new DatabaseSync(filename);
   connection.exec(`
@@ -195,7 +195,7 @@ export function createBooking(input: BookingInput, requestToken: string | null) 
       .find((option) => option.time === input.time);
     if (!slot?.tablesLeft) return null;
 
-    const code = `ON-${randomBytes(6).toString("hex").toUpperCase()}`;
+    const code = `TO-${randomBytes(6).toString("hex").toUpperCase()}`;
     const { date, time, zone, experience, adults, children, ...details } = input;
     db().prepare(`
       INSERT INTO reservations (code, token_hash, date, time, zone, experience, adults, children, duration, details)

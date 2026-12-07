@@ -194,7 +194,7 @@ function BookingDetails({ token }: { token: string }) {
       setMessage(cancel ? "Your booking has been cancelled." : "Your booking time has been updated.");
       setRetry((attempt) => attempt + 1);
     } catch {
-      setError("Could not reach Onyx. Please try again.");
+      setError("Could not reach The Onyx. Please try again.");
     } finally {
       setPending(false);
     }

@@ -53,7 +53,7 @@ export async function sendConfirmation(email: string, booking: BookingLink) {
 }
 
 export function sendRecoveryEmail(email: string, links: BookingLink[], expiresInMinutes: number) {
-  return sendEmail(email, `Your ${restaurant.name} booking links`, `onyx-recovery-${randomUUID()}`, (origin) => [
+  return sendEmail(email, `Your booking links for ${restaurant.name}`, `onyx-recovery-${randomUUID()}`, (origin) => [
     "Use these private links to manage your upcoming reservations.",
     ...links.map(({ code, date, time, managePath }) =>
       `${code} · ${longDate(date)} at ${time} (Bangkok time)\n${new URL(managePath, origin).href}`),

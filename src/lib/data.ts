@@ -1,11 +1,11 @@
 // Shared restaurant content, used by server and client components.
-// Onyx is a fictional venue for this demo: replace names, prices and contacts before launch.
+// The Onyx is a fictional venue for this demo: replace names, prices and contacts before launch.
 
 export const unsplash = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
 
 export const restaurant = {
-  name: "Onyx",
+  name: "The Onyx",
   floor: "Level 61",
   floors: "Levels 60–62",
   mapHref: "https://maps.google.com/?q=Charoen+Krung+Road+Bang+Rak+Bangkok",
