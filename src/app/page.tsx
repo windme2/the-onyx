@@ -1,69 +1,381 @@
 import Image from "next/image";
+import Link from "next/link";
+import { FaqAccordion } from "@/components/faq-accordion";
+import { FloorAtmosphere } from "@/components/floor-atmosphere";
+import { ParallaxMedia, ParallaxOffset } from "@/components/parallax";
+import { QuickBook } from "@/components/quick-book";
+import { Reveal } from "@/components/reveal";
+import {
+  experiences,
+  homeFaqs,
+  recommendedSeatings,
+  thb,
+  unsplash,
+  zones,
+  type Experience,
+} from "@/lib/data";
+
+const exploreCards = [
+  {
+    eyebrow: "Levels 61 & 62",
+    title: "Rooms & rooftop views",
+    body: "Compare table sizes, sunset angles and our automatic indoor rain backup across all four dining rooms.",
+    href: "/spaces",
+    cta: "Compare all rooms",
+    image: unsplash("1578474846511-04ba529f0b88", 1200),
+    imageAlt: "Candlelit tables inside a glass-walled high-rise dining room",
+  },
+  {
+    eyebrow: "6 to 180 guests",
+    title: "Private dining & events",
+    body: "Host 6–14 in The Orchid corner suite, reserve the Level 60 River Salon, or take over the entire floor for celebrations.",
+    href: "/events",
+    cta: "Plan a private event",
+    image: unsplash("1519167758481-83f550bb49b3", 1200),
+    imageAlt: "Private banquet tables set under warm crystal lighting",
+  },
+  {
+    eyebrow: "Location & etiquette",
+    title: "Plan your visit",
+    body: "Express lift access, three hours of complimentary valet parking, Sathorn Pier boat links, dress code and policies.",
+    href: "/visit",
+    cta: "Read the guest guide",
+    image: unsplash("1559339352-11d035aa65de", 1200),
+    imageAlt: "Open-air riverside dining terrace looking out over the water at dusk",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* Hero with subtle parallax river backdrop & pill action buttons */}
+      <section className="relative isolate overflow-hidden">
+        <ParallaxMedia className="absolute inset-0 -z-10" strength={34}>
+          <Image
+            src="/onyx-river-dining.webp"
+            alt="A candlelit table for two by floor-to-ceiling windows overlooking a bend in the Chao Phraya at dusk"
+            fill
+            preload
+            sizes="100vw"
+            className="skyline-in object-cover object-[77%_56%] md:object-[62%_57%]"
+          />
+        </ParallaxMedia>
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-linear-to-b from-night/85 via-night/35 to-night/75 md:from-night/20 md:via-transparent md:to-night/80"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 hidden bg-linear-to-r from-night/75 via-night/35 to-transparent md:block"
+        />
+
+        <div className="relative mx-auto min-h-[29rem] max-w-7xl px-5 pt-14 pb-36 sm:px-8 sm:pt-20 md:min-h-[32rem] md:pt-24 md:pb-28 lg:min-h-[37rem] lg:pt-28 xl:pt-32">
+          <p className="rise text-xs font-medium tracking-[0.16em] text-champagne uppercase sm:text-sm">
+            Levels 60–62 · Chao Phraya River, Bangkok
           </p>
+          <h1 className="rise-1 mt-4 max-w-[15ch] font-display text-[clamp(2.85rem,7vw,6.5rem)] leading-[1.02] font-normal tracking-[-0.018em] text-balance sm:mt-5">
+            Dinner, sixty-one floors above the river.
+          </h1>
+          <p className="rise-2 mt-5 max-w-md text-base leading-relaxed text-pearl/90 sm:mt-6 sm:text-lg">
+            Seven live buffet kitchens, an eight-course tasting menu by Chef Laila Okafor and open-air cocktails above
+            the bend of the Chao Phraya.
+          </p>
+          <div className="rise-3 mt-8 flex flex-wrap items-center gap-3.5">
+            <Link
+              href="/experiences"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-pearl px-6 py-3 text-sm font-medium text-night shadow-lg transition-all duration-200 hover:bg-pearl-2 active:scale-[0.98]"
+            >
+              Explore dining
+            </Link>
+            <Link
+              href="/menu"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-pearl/35 bg-night/45 px-6 py-3 text-sm font-medium text-pearl backdrop-blur-sm transition-all duration-200 hover:border-pearl hover:bg-night/65 active:scale-[0.98]"
+            >
+              Browse seasonal menus
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Instant live availability & booking widget */}
+      <div className="relative mx-auto -mt-6 max-w-7xl px-4 sm:-mt-10 sm:px-8 lg:-mt-12">
+        <QuickBook />
+      </div>
+
+      {/* Editorial overview of the three dining concepts */}
+      <section className="py-18 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-pearl/15 pt-8">
+            <div>
+              <p className="text-xs font-medium tracking-[0.14em] text-champagne uppercase">Three ways to dine</p>
+              <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">An evening at Onyx</h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-6 text-sm">
+              <Link
+                href="/experiences"
+                className="inline-flex min-h-11 items-center font-medium text-champagne underline-offset-4 hover:underline"
+              >
+                Full guide &amp; live stations
+              </Link>
+              <Link
+                href="/menu"
+                className="inline-flex min-h-11 items-center text-pearl/80 underline-offset-4 hover:text-pearl hover:underline"
+              >
+                View all menus
+              </Link>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-3">
+            {experiences.map((experience, idx) => (
+              <Reveal key={experience.id} delay={idx * 90}>
+                <ParallaxOffset direction={idx === 1 ? "down" : "up"}>
+                  <ExperienceSummaryCard experience={experience} />
+                </ParallaxOffset>
+              </Reveal>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Interactive multi-floor backdrop switcher (Levels 60, 61 & 62) */}
+      <FloorAtmosphere />
+
+      {/* Chef & Philosophy (Brand identity on Home) */}
+      <section className="border-b border-pearl/10 bg-pearl text-night">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-18 sm:py-24 md:grid-cols-[0.95fr_1.05fr] lg:gap-20 lg:px-8">
+          <div className="relative aspect-[4/4.4] overflow-hidden rounded-2xl shadow-xl">
+            <ParallaxMedia className="h-full w-full" strength={26}>
+              <Image
+                src={unsplash("1551218808-94e220e084d2")}
+                alt="Chef Laila Okafor finely chopping fresh Thai herbs on a prep board"
+                fill
+                sizes="(max-width: 768px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </ParallaxMedia>
+          </div>
+
+          <Reveal delay={80}>
+            <div>
+              <p className="text-xs font-semibold tracking-[0.14em] text-night/55 uppercase">The kitchen</p>
+              <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Chef Laila Okafor</h2>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-night/75">
+              Trained in Lyon and Copenhagen before moving to Bangkok in 2019, Laila works directly with twelve Thai
+              farms and small-boat fishing families — writing the eight-course menu around each week’s harvest while
+              running live a-la-minute stations across the dining floor.
+            </p>
+            <figure className="mt-8 max-w-lg border-l-2 border-night/30 pl-6">
+              <blockquote className="font-display text-2xl leading-snug italic">
+                “The view gets you through the door. The cooking is the reason to book again.”
+              </blockquote>
+              <figcaption className="mt-2.5 text-sm text-night/60">Bangkok Table magazine, 2026</figcaption>
+            </figure>
+
+            <div className="mt-9 flex flex-wrap gap-4">
+              <Link
+                href="/menu?tab=tasting"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-night px-7 py-3 text-sm font-medium text-pearl transition-colors hover:bg-night-3"
+              >
+                Read the tasting menu
+              </Link>
+              <Link
+                href="/experiences"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-night/25 px-7 py-3 text-sm font-medium text-night transition-colors hover:border-night"
+              >
+                See the live buffet kitchens
+              </Link>
+            </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Golden-hour river parallax band */}
+      <section className="relative isolate overflow-hidden">
+        <ParallaxMedia className="absolute inset-0 -z-10" strength={42}>
+          <Image
+            src={unsplash("1583417319070-4a69db38a482", 2400)}
+            alt="Towers along the Chao Phraya river glowing gold at sunset"
+            fill
+            sizes="100vw"
+            className="object-cover"
+          />
+        </ParallaxMedia>
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-night/92 via-night/65 to-night/20" />
+
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:py-36 lg:px-8">
+          <div className="max-w-lg">
+            <p className="text-xs font-medium tracking-[0.16em] text-amber uppercase">17:50 – 18:20 year-round</p>
+            <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Book 17:30 for the sunset</h2>
+            <p className="mt-5 text-lg leading-relaxed text-pearl/85">
+              Every table faces the western river bend or the Silom skyline. Slots that catch golden hour are marked{" "}
+              <span className="text-amber">Sunset</span> when you book, and they fill first.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link
+                href="/reserve?time=17:30"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-champagne px-7 py-3 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
+              >
+                Find a sunset table
+              </Link>
+              <Link
+                href="/spaces"
+                className="inline-flex min-h-12 items-center justify-center rounded-full border border-pearl/35 bg-night/35 px-7 py-3 text-sm text-pearl backdrop-blur-xs transition-colors hover:border-pearl"
+              >
+                Rooms &amp; rooftop guide
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dedicated gateway cards to the separated pages */}
+      <section className="py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium tracking-[0.14em] text-champagne uppercase">Plan ahead</p>
+            <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">
+              Everything else for your evening
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-mist">
+              Compare room capacities, enquire about private celebrations on Level 60 or check arrival details from BTS
+              Saphan Taksin and Sathorn Pier.
+            </p>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-3">
+            {exploreCards.map((card, idx) => (
+              <Reveal key={card.href} delay={idx * 90} className="flex">
+                <Link
+                  href={card.href}
+                  className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-pearl/15 bg-night-2 transition-all duration-300 hover:-translate-y-1 hover:border-champagne/50 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)]"
+                >
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={card.image}
+                      alt={card.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                    <span className="absolute top-3.5 left-3.5 rounded-full bg-night/75 px-3 py-1 text-xs text-pearl/90 backdrop-blur-xs">
+                      {card.eyebrow}
+                    </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6">
+                    <h3 className="font-display text-2xl transition-colors group-hover:text-champagne">{card.title}</h3>
+                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-pearl/75">{card.body}</p>
+                    <span className="mt-5 inline-flex items-center text-sm font-medium text-champagne underline-offset-4 group-hover:underline">
+                      {card.cta}
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Compact pre-footer FAQ band */}
+      <section className="bg-pearl text-night">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-18 sm:py-22 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-8">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.14em] text-night/55 uppercase">Quick answers</p>
+            <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">Before you book</h2>
+            <p className="mt-4 max-w-md text-base leading-relaxed text-night/75">
+              Everything guests most often ask before heading up to Levels 60–62 — from our smart-casual dress code and
+              automatic indoor rain backup for terrace tables to complimentary three-hour valet parking, children’s
+              pricing, dietary adaptations and online booking changes.
+            </p>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-night/60">
+              Need help on the evening? Message our concierge on LINE (@onyxbkk) or arrive via BTS Saphan Taksin (Exit 3)
+              and Sathorn Pier.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link
+                href="/visit"
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-night px-6 py-2.5 text-sm font-medium text-pearl transition-colors hover:bg-night-3"
+              >
+                Full guest guide &amp; directions
+              </Link>
+              <Link
+                href="/reserve/manage"
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-night/25 px-6 py-2.5 text-sm font-medium text-night transition-colors hover:border-night"
+              >
+                Manage a booking
+              </Link>
+            </div>
+          </div>
+
+          <FaqAccordion items={homeFaqs} />
+        </div>
+      </section>
+    </>
+  );
+}
+
+function ExperienceSummaryCard({ experience }: { experience: Experience }) {
+  const pick = recommendedSeatings[experience.id];
+  const seating = zones.find((zone) => zone.id === pick.zone)!;
+
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-pearl/15 bg-night-2 transition-all duration-300 hover:-translate-y-1 hover:border-champagne/40 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)]">
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <Image
+          src={experience.image}
+          alt={experience.imageAlt}
+          fill
+          sizes="(max-width: 1024px) 100vw, 33vw"
+          className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+        />
+      </div>
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-xs font-medium tracking-[0.12em] text-champagne uppercase">{experience.short}</p>
+        <h3 className="mt-2 font-display text-2xl leading-snug sm:text-3xl">{pick.title}</h3>
+        <p className="mt-2.5 text-sm leading-relaxed text-pearl/80">{experience.description}</p>
+
+        <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-pearl/10 pt-4 text-sm">
+          <div>
+            <dt className="text-xs text-mist">Price</dt>
+            <dd className="mt-1">
+              {experience.price.adult ? (
+                <>
+                  <span className="font-semibold text-pearl tabular-nums">{thb(experience.price.adult)}</span>{" "}
+                  <span className="text-mist">{experience.price.label}</span>
+                  {experience.price.weekend && (
+                    <span className="block text-xs text-mist">{thb(experience.price.weekend)} Fri–Sun</span>
+                  )}
+                </>
+              ) : (
+                <span className="text-pearl">{experience.price.label}</span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-mist">Suggested slot</dt>
+            <dd className="mt-1 tabular-nums">
+              {pick.time} · {seating.short}
+              <span className="block text-xs text-mist">{experience.duration}</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
+          <Link
+            href={`/reserve?experience=${experience.id}&zone=${pick.zone}&time=${pick.time}`}
+            className="inline-flex min-h-11 items-center rounded-full bg-champagne px-5 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
+          >
+            Book {experience.short.toLowerCase()}
+          </Link>
+          <Link
+            href={`/experiences#${experience.id}`}
+            className="inline-flex min-h-11 items-center text-sm text-pearl/75 underline-offset-4 hover:text-pearl hover:underline"
+          >
+            More details
+          </Link>
+        </div>
+      </div>
+    </article>
   );
 }
