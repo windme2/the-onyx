@@ -20,7 +20,23 @@
 # production
 /build
 
-# misc
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# local reservation database (see ONYX_DB_PATH)
+/.onyx/
+
+# editors and OS
+.vscode/
+.idea/
+*.swp
 .DS_Store
 *.pem
 
@@ -30,14 +46,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# tooling output
+.playwright-mcp/
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-.playwright-mcp
-/.onyx/
+# separate project kept alongside, not part of Onyx
+/gohan/
