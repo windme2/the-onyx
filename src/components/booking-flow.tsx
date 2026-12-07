@@ -363,7 +363,7 @@ export function BookingFlow() {
                         }`}
                       >
                         <div className="relative size-16 shrink-0 overflow-hidden rounded-xl sm:aspect-[16/10] sm:size-auto">
-                          <Image src={e.image} alt="" fill sizes="(max-width: 640px) 64px, 240px" className="object-cover" />
+                          <Image src={e.image} alt="" fill loading="eager" sizes="(max-width: 640px) 64px, 240px" className="object-cover" />
                         </div>
                         <div className="min-w-0 sm:px-1 sm:pb-1">
                           <span className="block text-base leading-tight font-semibold sm:text-lg">{e.short}</span>
@@ -541,7 +541,7 @@ export function BookingFlow() {
                 ) : (
                   <>
                     <div
-                      className="mt-5 grid grid-cols-3 gap-2 sm:grid-cols-4 xl:grid-cols-6"
+                      className="mt-5 grid grid-cols-4 gap-2 xl:grid-cols-7"
                       role="radiogroup"
                       aria-label="Times"
                       aria-busy={!slots && !error}
@@ -560,7 +560,9 @@ export function BookingFlow() {
                               ? "Full"
                               : slot.tablesLeft === 1
                                 ? "Last table"
-                                : `${slot.tablesLeft} tables`;
+                                : slot.status === "few"
+                                  ? `${slot.tablesLeft} left`
+                                  : "Available";
                         return (
                           <button
                             key={slotTime}
@@ -664,7 +666,13 @@ export function BookingFlow() {
               }}
             >
               <section aria-label="Booking summary" className="rounded-2xl border border-pearl/15 bg-night-2 p-4 lg:hidden">
-                <h2 className="mb-2 text-lg font-semibold tracking-tight">Your booking</h2>
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <h2 className="text-lg font-semibold tracking-tight">Your booking</h2>
+                  <button type="button" onClick={() => goToStep(1)}
+                    className="-my-2 min-h-11 text-sm text-champagne underline-offset-4 hover:underline">
+                    Change
+                  </button>
+                </div>
                 {mobileSummary}
                 <p className="mt-2 text-xs text-mist">{zoneInfo.name}</p>
               </section>
@@ -740,7 +748,7 @@ export function BookingFlow() {
                         onClick={() =>
                           choose("allergies", on ? details.allergies.filter((x) => x !== a.id) : [...details.allergies, a.id])
                         }
-                        className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+                        className={`min-h-11 rounded-full border px-4 py-2 text-sm transition-colors ${
                           on ? "border-champagne bg-champagne text-night" : "border-pearl/20 hover:border-pearl/50"
                         }`}
                       >
@@ -784,7 +792,7 @@ export function BookingFlow() {
                         role="radio"
                         aria-checked={on}
                         onClick={() => choose("occasion", on ? null : o.id)}
-                        className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+                        className={`min-h-11 rounded-full border px-4 py-2 text-sm transition-colors ${
                           on ? "border-champagne bg-champagne text-night" : "border-pearl/20 hover:border-pearl/50"
                         }`}
                       >
