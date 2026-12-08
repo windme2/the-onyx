@@ -168,21 +168,11 @@ export default function PrivateEventsPage() {
 
             <dl className="mt-8 space-y-4 border-t border-pearl/10 pt-6 text-sm">
               <div>
-                <dt className="text-xs text-mist">Direct events line</dt>
-                <dd className="mt-1 text-base text-pearl">
-                  <a href={restaurant.phoneHref} className="hover:text-champagne">
-                    {restaurant.phone}
-                  </a>{" "}
-                  <span className="text-mist">(11:00 – 21:00 daily)</span>
-                </dd>
-              </div>
-              <div>
-                <dt className="text-xs text-mist">Email &amp; LINE</dt>
+                <dt className="text-xs text-mist">Email</dt>
                 <dd className="mt-1 text-pearl/90">
                   <a href={`mailto:${restaurant.email}`} className="text-champagne underline-offset-4 hover:underline">
                     {restaurant.email}
-                  </a>{" "}
-                  · LINE {restaurant.line}
+                  </a>
                 </dd>
               </div>
               <div>

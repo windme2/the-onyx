@@ -215,9 +215,6 @@ export function SiteHeader() {
 
             <div className="mt-8 border-t border-pearl/10 pt-5 text-sm text-mist">
               <p>{restaurant.floors} · Open daily from 17:00</p>
-              <a href={restaurant.phoneHref} className="mt-2 inline-block text-pearl/85 hover:text-pearl">
-                Call {restaurant.phone}
-              </a>
             </div>
           </nav>
         )}

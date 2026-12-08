@@ -273,7 +273,7 @@ export function BookingFlow() {
         return;
       }
       if (!res.ok) {
-        setErrors(data.errors ?? { form: "We couldn't save your booking. Try again, or call us." });
+        setErrors(data.errors ?? { form: "We couldn't save your booking. Please try again." });
         return;
       }
       setConfirmation(data);
@@ -411,10 +411,10 @@ export function BookingFlow() {
                   )}
                 </div>
                 <p className="mt-3 text-sm text-mist">
-                  More than {MAX_GUESTS}? Call{" "}
-                  <a href={restaurant.phoneHref} className="text-champagne underline-offset-4 hover:underline">
-                    {restaurant.phone}
-                  </a>{" "}
+                  More than {MAX_GUESTS}?{" "}
+                  <Link href="/events#enquiry" className="text-champagne underline-offset-4 hover:underline">
+                    Send an event enquiry
+                  </Link>{" "}
                   and our events team will plan it with you.
                 </p>
               </section>

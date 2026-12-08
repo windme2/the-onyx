@@ -92,24 +92,12 @@ export default function VisitPage() {
 
             <dl className="mt-6 space-y-2.5 border-t border-pearl/10 pt-6 text-sm">
               <div className="flex justify-between gap-4">
-                <dt className="text-mist">Telephone</dt>
-                <dd>
-                  <a href={restaurant.phoneHref} className="text-pearl hover:text-champagne">
-                    {restaurant.phone}
-                  </a>
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4">
                 <dt className="text-mist">Reservations email</dt>
                 <dd>
                   <a href={`mailto:${restaurant.email}`} className="text-champagne underline-offset-4 hover:underline">
                     {restaurant.email}
                   </a>
                 </dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-mist">LINE concierge</dt>
-                <dd className="text-pearl">{restaurant.line}</dd>
               </div>
             </dl>
 

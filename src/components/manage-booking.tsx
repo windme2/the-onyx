@@ -138,7 +138,7 @@ function RecoveryForm() {
       </button>
       {message && <p className={`mt-4 text-sm ${status === "error" ? "text-rose" : "text-pearl/85"}`} role="status">{message}</p>}
       <p className="mt-5 text-sm text-mist">
-        Booked without an email? Call <a href={restaurant.phoneHref} className="text-champagne">{restaurant.phone}</a>.
+        Booked without an email? Use the private link from your confirmation page, or save it in this browser next time you book.
       </p>
     </form>
   );
@@ -358,7 +358,7 @@ function BookingDetails({ token }: { token: string }) {
         ) : booking.cancelled ? (
           <Link className={`w-full sm:w-auto ${button}`} href="/reserve">Book another table</Link>
         ) : (
-          <p className="rounded-2xl border border-pearl/15 bg-night-2 p-4 text-sm text-mist sm:p-6">For changes close to your reservation time, call <a className="text-champagne" href={restaurant.phoneHref}>{restaurant.phone}</a>.</p>
+          <p className="rounded-2xl border border-pearl/15 bg-night-2 p-4 text-sm text-mist sm:p-6">Online changes close {bookingChangeHours(zone.id)} hours before your reservation. We hold your table for 15 minutes if you&apos;re running late.</p>
         )}
         {error && <p className="mt-4 text-sm text-rose" role="alert">{error}</p>}
       </div>

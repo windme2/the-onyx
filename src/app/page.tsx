@@ -291,8 +291,8 @@ export default function Home() {
               pricing, dietary adaptations and online booking changes.
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-night/60">
-              Need help on the evening? Message our concierge on LINE (@onyxbkk) or arrive via BTS Saphan Taksin (Exit 3)
-              and Sathorn Pier.
+              Running late or need a different time? Change it from Manage booking. Arrive via BTS Saphan Taksin
+              (Exit 3) or Sathorn Pier.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link

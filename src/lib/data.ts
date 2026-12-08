@@ -12,11 +12,8 @@ export const restaurant = {
   lift: "Take the express lift from the Riverfront Tower lobby to Level 61.",
   parking: "Free valet parking for 3 hours",
   tagline: "Dinner, sixty-one floors above the river.",
-  address: ["Riverfront Tower, Level 61", "1032 Charoen Krung Road, Bang Rak", "Bangkok 10500"],
-  phone: "+66 2 061 6161",
-  phoneHref: "tel:+6620616161",
+  address: ["Riverfront Tower", "Charoen Krung Road", "Bangkok"],
   email: "reservations@onyx.example",
-  line: "@onyxbkk",
   hours: [
     { label: "Dinner buffet", time: "17:30 – 22:30, daily" },
     { label: "Tasting menu", time: "18:00 – 23:00, Wed – Sun" },
@@ -885,7 +882,7 @@ export const goodToKnow = [
   },
   {
     title: "Arriving late & changes",
-    body: "Tables are held for 15 minutes — message us on LINE (@onyxbkk) if traffic holds you up. Standard bookings can be changed online up to 4 hours ahead (48 hours for The Orchid room).",
+    body: "Tables are held for 15 minutes; if traffic holds you up, move your time from Manage booking. Standard bookings can be changed online up to 4 hours ahead (48 hours for The Orchid room).",
   },
   {
     title: "Prices, payment & deposits",
