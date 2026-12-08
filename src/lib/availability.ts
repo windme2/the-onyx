@@ -39,7 +39,9 @@ let database: DatabaseSync | undefined;
 
 function db() {
   if (database) return database;
-  const filename = resolve(/* turbopackIgnore: true */ process.env.ONYX_DB_PATH || ".the-onyx/reservations.sqlite");
+  // Vercel functions can only write to /tmp, which is per instance and cleared when it shuts down.
+  const fallback = process.env.VERCEL ? "/tmp/the-onyx/reservations.sqlite" : ".the-onyx/reservations.sqlite";
+  const filename = resolve(/* turbopackIgnore: true */ process.env.ONYX_DB_PATH || fallback);
   mkdirSync(dirname(filename), { recursive: true, mode: 0o700 });
   const connection = new DatabaseSync(filename);
   connection.exec(`

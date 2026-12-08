@@ -46,7 +46,7 @@ There's nothing to configure for local use. All of these are optional; put them 
 | Variable               | What it's for                                                                                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL` | The absolute URL used for share images. On Vercel the production URL is picked up automatically; elsewhere it falls back to `http://localhost:3000`.         |
-| `ONYX_DB_PATH`         | Where the SQLite database lives. Defaults to `.the-onyx/reservations.sqlite`.                                                                                  |
+| `ONYX_DB_PATH`         | Where the SQLite database lives. Defaults to `.the-onyx/reservations.sqlite`, or `/tmp/the-onyx/` on Vercel.                                                   |
 | `RESEND_API_KEY`       | A Resend sending key. Without it, no email is sent and the confirmation page gives the private link instead.                                                  |
 | `ONYX_EMAIL_FROM`      | The sender address, on a domain verified with Resend.                                                                                                         |
 | `ONYX_PUBLIC_URL`      | The public HTTPS origin used for links in the email. Turn off click tracking for booking emails so the links go straight to the site.                         |
@@ -60,6 +60,8 @@ Every booking is written inside a `BEGIN IMMEDIATE` transaction that checks the 
 Private links are the only key to a booking. The token sits after the `#` in `/reserve/manage#…`, so it isn't sent to the server as part of the URL, and the database stores only its SHA-256 hash. Recovery links work the same way and expire after 30 minutes, and the recovery table keeps only a hash of the email they were sent to.
 
 The database needs a persistent, writable volume, and the app should run on a single host so every process sees the same tables. Back up the file before moving the app.
+
+On Vercel the only writable folder is `/tmp`, so the database goes there automatically. That's fine for the demo, but each instance keeps its own copy and loses it when it shuts down, so bookings there don't last. For real bookings, run it on one host with a volume, or swap the store for a hosted database.
 
 ## Where things are
 
