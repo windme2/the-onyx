@@ -451,6 +451,12 @@ export const menu: MenuSection[] = [
   },
 ];
 
+/** A name as it reads mid-sentence: proper names (Sky Bar, Sky Deck, The Orchid) keep their capitals. */
+export const inSentence = (name: string) =>
+  /^(Sky |The Orchid)/.test(name) ? name : name.charAt(0).toLowerCase() + name.slice(1);
+/** "View dinner buffet menu", but "View tasting menu" rather than "tasting menu menu". */
+export const menuLabel = (name: string) => `View ${inSentence(name)}${/menu$/i.test(name) ? "" : " menu"}`;
+
 export const thb = (n: number) => `฿${n.toLocaleString("en-US")}`;
 export const guestLabel = (adults: number, children: number) =>
   `${adults} ${adults === 1 ? "adult" : "adults"}${children ? `, ${children} ${children === 1 ? "child" : "children"}` : ""}`;

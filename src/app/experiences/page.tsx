@@ -8,6 +8,8 @@ import {
   eveningHighlights,
   eveningMoments,
   experiences,
+  inSentence,
+  menuLabel,
   recommendedSeatings,
   restaurant,
   thb,
@@ -153,13 +155,13 @@ export default function ExperiencesPage() {
                       href={`/reserve?experience=${exp.id}&zone=${pick.zone}&time=${pick.time}`}
                       className="inline-flex min-h-12 items-center justify-center rounded-full bg-champagne px-7 py-3 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
                     >
-                      Book {exp.short.toLowerCase()}
+                      Book {inSentence(exp.short)}
                     </Link>
                     <Link
                       href={`/menu?tab=${exp.id}`}
                       className="inline-flex min-h-12 items-center justify-center rounded-full border border-pearl/25 px-6 py-3 text-sm text-pearl transition-colors hover:border-pearl"
                     >
-                      View {exp.short.toLowerCase()} menu
+                      {menuLabel(exp.short)}
                     </Link>
                     <Link
                       href="/spaces"

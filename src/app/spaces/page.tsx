@@ -5,6 +5,7 @@ import { FloorAtmosphere } from "@/components/floor-atmosphere";
 import { ParallaxMedia } from "@/components/parallax";
 import {
   experiences,
+  inSentence,
   restaurant,
   spaceSpecs,
   thb,
@@ -105,7 +106,7 @@ export default function SpacesPage() {
                       href={reserveHref}
                       className="inline-flex min-h-12 items-center justify-center rounded-full bg-champagne px-7 py-3 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
                     >
-                      Book {zone.name.toLowerCase()}
+                      Book {inSentence(zone.name)}
                     </Link>
                     {zone.id === "vip" && (
                       <Link

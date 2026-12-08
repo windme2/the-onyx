@@ -8,6 +8,7 @@ import { Reveal } from "@/components/reveal";
 import {
   experiences,
   homeFaqs,
+  inSentence,
   recommendedSeatings,
   thb,
   unsplash,
@@ -366,7 +367,7 @@ function ExperienceSummaryCard({ experience }: { experience: Experience }) {
             href={`/reserve?experience=${experience.id}&zone=${pick.zone}&time=${pick.time}`}
             className="inline-flex min-h-11 items-center rounded-full bg-champagne px-5 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
           >
-            Book {experience.short.toLowerCase()}
+            Book {inSentence(experience.short)}
           </Link>
           <Link
             href={`/experiences#${experience.id}`}
