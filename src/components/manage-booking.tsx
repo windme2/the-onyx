@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { downloadBookingCalendar } from "@/lib/booking-calendar-file";
 import { bookingChangeHours, bookingPrice, experiences, guestLabel, restaurant, thb, zones } from "@/lib/data";
-import { BOOKING_DAYS, isDateInBookingWindow, lastBookingDate, longDate } from "@/lib/dates";
-import { removeSavedBooking, useSavedBookings } from "@/lib/saved-bookings";
+import { BOOKING_DAYS, dayNum, isDateInBookingWindow, lastBookingDate, longDate, monthShort, weekday } from "@/lib/dates";
+import { refreshSavedBooking, removeSavedBooking, useSavedBookings } from "@/lib/saved-bookings";
 import { useToday } from "@/lib/use-client-values";
 import type { getBooking } from "@/lib/availability";
 
@@ -16,7 +16,7 @@ const subscribe = (listener: () => void) => {
   window.addEventListener("hashchange", listener);
   return () => window.removeEventListener("hashchange", listener);
 };
-const button = "inline-flex min-h-11 items-center justify-center rounded-full bg-champagne px-5 py-3 text-center text-sm font-medium text-night hover:bg-champagne-2 disabled:opacity-40";
+const button = "inline-flex min-h-11 items-center justify-center rounded-full bg-champagne px-5 py-3 text-center text-sm font-medium text-night enabled:hover:bg-champagne-2 disabled:cursor-not-allowed disabled:bg-pearl/10 disabled:text-pearl/40";
 const secondary = "inline-flex min-h-11 items-center justify-center rounded-full border border-pearl/25 px-5 py-3 text-center text-sm hover:border-pearl disabled:opacity-40";
 const input = "mt-2 block min-h-12 w-full min-w-0 max-w-full rounded-xl border border-pearl/20 bg-night px-3 py-3 text-base [color-scheme:dark] sm:px-4";
 
@@ -25,7 +25,7 @@ export function ManageBooking() {
   const valid = token !== null && /^[\w-]{43}$/.test(token);
 
   return (
-    <section className={`mx-auto px-4 pt-9 pb-20 sm:px-6 sm:pt-14 lg:px-8 lg:pb-24 ${valid ? "max-w-6xl" : "max-w-2xl"}`}>
+    <section className="mx-auto max-w-7xl px-4 pt-9 pb-20 sm:px-6 sm:pt-14 lg:px-8 lg:pb-24">
       <h1 className="font-display text-4xl leading-tight text-balance sm:text-5xl">Manage your booking</h1>
       {valid ? (
         <>
@@ -39,7 +39,9 @@ export function ManageBooking() {
           Loading booking…
         </p>
       ) : (
-        <BookingLookup />
+        <div className="max-w-2xl">
+          <BookingLookup />
+        </div>
       )}
     </section>
   );
@@ -55,9 +57,21 @@ function BookingLookup() {
           <h2 id="saved-bookings-title" className="text-xl font-semibold tracking-tight sm:text-2xl">Saved in this browser</h2>
           <ul className="mt-3 divide-y divide-pearl/10">
             {saved.map((entry) => (
-              <li key={entry.code} className="flex flex-wrap items-center justify-between gap-x-4 py-2">
-                <a href={entry.managePath} className="inline-flex min-h-11 items-center text-sm text-champagne underline-offset-4 hover:underline">
-                  {entry.code}
+              <li key={entry.code} className="flex items-center justify-between gap-x-4 py-2">
+                <a href={entry.managePath} className="group flex min-h-11 min-w-0 flex-col justify-center py-1">
+                  {entry.date && entry.time ? (
+                    <>
+                      <span className="text-sm text-pearl group-hover:text-champagne">
+                        {weekday(entry.date)} {dayNum(entry.date)} {monthShort(entry.date)} · {entry.time}
+                        {entry.cancelled && <span className="ml-2 text-rose">Cancelled</span>}
+                      </span>
+                      <span className="text-xs text-mist">
+                        {experiences.find((option) => option.id === entry.experience)?.short ?? "Booking"} · {entry.code}
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-sm text-champagne underline-offset-4 group-hover:underline">{entry.code}</span>
+                  )}
                 </a>
                 <button type="button" aria-label={`Remove ${entry.code} from this browser`} className="min-h-11 text-sm text-mist hover:text-pearl"
                   onClick={() => setMessage(removeSavedBooking(entry.code) ? "Saved link removed." : "Could not remove the saved link.")}>
@@ -130,6 +144,13 @@ function RecoveryForm() {
   );
 }
 
+const summaryOf = (booking: Booking) => ({
+  date: booking.date,
+  time: booking.time,
+  experience: booking.experience,
+  cancelled: booking.cancelled,
+});
+
 function BookingDetails({ token }: { token: string }) {
   const today = useToday();
   const [booking, setBooking] = useState<Booking | null>(null);
@@ -156,6 +177,7 @@ function BookingDetails({ token }: { token: string }) {
         const data = await response.json();
         if (!response.ok) throw new Error(data.error);
         setBooking(data.booking);
+        refreshSavedBooking(data.booking.code, summaryOf(data.booking));
         setAvailability({ date: datePick || data.booking.date, times: data.slots });
       })
       .catch((failure: Error) => {
@@ -188,6 +210,7 @@ function BookingDetails({ token }: { token: string }) {
         return;
       }
       setBooking(data.booking);
+      refreshSavedBooking(data.booking.code, summaryOf(data.booking));
       setDate("");
       setTime("");
       setConfirmCancel(false);

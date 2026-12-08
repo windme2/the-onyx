@@ -2,7 +2,9 @@
 
 import { useMemo, useSyncExternalStore } from "react";
 
-type SavedBooking = { code: string; managePath: string };
+/** Date, time and experience are shown in the saved list; entries saved before they existed lack them. */
+export type SavedBookingSummary = { date: string; time: string; experience: string; cancelled?: boolean };
+type SavedBooking = { code: string; managePath: string } & Partial<SavedBookingSummary>;
 
 const storageKey = "onyx-saved-bookings";
 const changeEvent = "onyx:saved-bookings";
@@ -56,9 +58,19 @@ export function useSavedBookings() {
   return useMemo(() => readBookings(raw), [raw]);
 }
 
-export function saveBooking(code: string, managePath: string) {
+export function saveBooking(code: string, managePath: string, summary: SavedBookingSummary) {
   const entries = readBookings(snapshot());
-  return writeBookings([{ code, managePath }, ...entries.filter((entry) => entry.code !== code)]);
+  return writeBookings([{ code, managePath, ...summary }, ...entries.filter((entry) => entry.code !== code)]);
+}
+
+/** Keep a saved entry in step after the booking is changed or cancelled; no-op if it isn't saved. */
+export function refreshSavedBooking(code: string, summary: SavedBookingSummary) {
+  const entries = readBookings(snapshot());
+  const entry = entries.find((item) => item.code === code);
+  if (!entry) return;
+  const next = { ...entry, ...summary };
+  if (JSON.stringify(next) === JSON.stringify(entry)) return;
+  writeBookings(entries.map((item) => (item.code === code ? next : item)));
 }
 
 export function removeSavedBooking(code: string) {

@@ -1126,7 +1126,7 @@ function Confirmed({ c, details }: { c: Confirmation; details: Details }) {
           </Link>
         ) : (
           <button type="button" className="min-h-11 text-sm text-champagne underline-offset-4 hover:underline" onClick={() => {
-            const stored = saveBooking(c.code, c.managePath);
+            const stored = saveBooking(c.code, c.managePath, { date: c.date, time: c.time, experience: c.experience });
             setLinkStatus(stored ? "Saved in this browser." : "Could not save in this browser. Copy your link to keep it.");
           }}>
             Save in this browser
