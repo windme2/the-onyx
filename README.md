@@ -41,6 +41,8 @@ npm run dev
 
 `npm run build && npm start` for a production build, `npm run lint` to lint.
 
+The booking system creates `.the-onyx/reservations.sqlite` in the project when it first needs the database. Git ignores the database and its SQLite companion files.
+
 There's nothing to configure for local use. All of these are optional; put them in `.env.local` or the hosting environment:
 
 | Variable               | What it's for                                                                                                                                                 |
