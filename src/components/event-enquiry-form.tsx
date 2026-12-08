@@ -15,6 +15,16 @@ const occasions = [
   "Other private gathering",
 ];
 
+/** Fields with server-side errors, in the order they appear in the form, and their input ids. */
+const fieldIds: Record<string, string> = {
+  venue: "enquiry-venue",
+  preferredDate: "enquiry-date",
+  guests: "enquiry-guests",
+  name: "enquiry-name",
+  phone: "enquiry-phone",
+  email: "enquiry-email",
+};
+
 type SubmittedEnquiry = {
   reference: string;
   name: string;
@@ -25,7 +35,7 @@ type SubmittedEnquiry = {
 };
 
 const inputStyle =
-  "mt-1.5 min-h-12 w-full rounded-lg border border-pearl/20 bg-night px-3.5 py-2.5 text-sm text-pearl placeholder:text-mist/55 transition-colors hover:border-pearl/40 focus:border-champagne focus:outline-none";
+  "mt-1.5 min-h-12 w-full scroll-mt-28 rounded-lg border border-pearl/20 bg-night px-3.5 py-2.5 text-base text-pearl placeholder:text-mist/55 transition-colors hover:border-pearl/40 focus:border-champagne focus:outline-none";
 
 export function EventEnquiryForm() {
   const today = useToday();
@@ -64,7 +74,10 @@ export function EventEnquiryForm() {
       });
       const data = await response.json().catch(() => null);
       if (!response.ok) {
-        setErrors(data?.errors ?? { form: "We couldn’t send your enquiry right now. Please try again." });
+        const found: Record<string, string> = data?.errors ?? { form: "We couldn’t send your enquiry right now. Please try again." };
+        setErrors(found);
+        const first = Object.keys(fieldIds).find((field) => found[field]);
+        if (first) requestAnimationFrame(() => document.getElementById(fieldIds[first])?.focus());
         return;
       }
       setSubmitted(data as SubmittedEnquiry);
@@ -158,6 +171,8 @@ export function EventEnquiryForm() {
           </label>
           <select
             id="enquiry-venue"
+            aria-invalid={Boolean(errors.venue)}
+            aria-describedby={errors.venue ? "enquiry-venue-error" : undefined}
             value={venue}
             onChange={(e) => setVenue(e.target.value)}
             className={inputStyle}
@@ -169,7 +184,7 @@ export function EventEnquiryForm() {
             ))}
             <option value="unsure">Not sure yet — advise based on our group</option>
           </select>
-          {errors.venue && <p className="mt-1 text-xs text-rose">{errors.venue}</p>}
+          {errors.venue && <p id="enquiry-venue-error" className="mt-1 text-xs text-rose">{errors.venue}</p>}
         </div>
 
         <div>
@@ -178,6 +193,8 @@ export function EventEnquiryForm() {
           </label>
           <input
             id="enquiry-date"
+            aria-invalid={Boolean(errors.preferredDate)}
+            aria-describedby={errors.preferredDate ? "enquiry-date-error" : undefined}
             type="date"
             min={today ?? undefined}
             value={preferredDate}
@@ -185,7 +202,7 @@ export function EventEnquiryForm() {
             required
             className={inputStyle}
           />
-          {errors.preferredDate && <p className="mt-1 text-xs text-rose">{errors.preferredDate}</p>}
+          {errors.preferredDate && <p id="enquiry-date-error" className="mt-1 text-xs text-rose">{errors.preferredDate}</p>}
         </div>
 
         <div>
@@ -194,6 +211,8 @@ export function EventEnquiryForm() {
           </label>
           <input
             id="enquiry-guests"
+            aria-invalid={Boolean(errors.guests)}
+            aria-describedby={errors.guests ? "enquiry-guests-error" : undefined}
             type="number"
             min={6}
             max={180}
@@ -203,7 +222,7 @@ export function EventEnquiryForm() {
             required
             className={inputStyle}
           />
-          {errors.guests && <p className="mt-1 text-xs text-rose">{errors.guests}</p>}
+          {errors.guests && <p id="enquiry-guests-error" className="mt-1 text-xs text-rose">{errors.guests}</p>}
         </div>
 
         <div className="sm:col-span-2">
@@ -230,6 +249,8 @@ export function EventEnquiryForm() {
           </label>
           <input
             id="enquiry-name"
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? "enquiry-name-error" : undefined}
             type="text"
             autoComplete="name"
             placeholder="Nida Srisai"
@@ -238,7 +259,7 @@ export function EventEnquiryForm() {
             required
             className={inputStyle}
           />
-          {errors.name && <p className="mt-1 text-xs text-rose">{errors.name}</p>}
+          {errors.name && <p id="enquiry-name-error" className="mt-1 text-xs text-rose">{errors.name}</p>}
         </div>
 
         <div>
@@ -247,6 +268,8 @@ export function EventEnquiryForm() {
           </label>
           <input
             id="enquiry-phone"
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? "enquiry-phone-error" : undefined}
             type="tel"
             autoComplete="tel"
             placeholder="+66 81 234 5678"
@@ -255,7 +278,7 @@ export function EventEnquiryForm() {
             required
             className={inputStyle}
           />
-          {errors.phone && <p className="mt-1 text-xs text-rose">{errors.phone}</p>}
+          {errors.phone && <p id="enquiry-phone-error" className="mt-1 text-xs text-rose">{errors.phone}</p>}
         </div>
 
         <div className="sm:col-span-2">
@@ -264,6 +287,8 @@ export function EventEnquiryForm() {
           </label>
           <input
             id="enquiry-email"
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? "enquiry-email-error" : undefined}
             type="email"
             autoComplete="email"
             placeholder="nida@company.com"
@@ -272,7 +297,7 @@ export function EventEnquiryForm() {
             required
             className={inputStyle}
           />
-          {errors.email && <p className="mt-1 text-xs text-rose">{errors.email}</p>}
+          {errors.email && <p id="enquiry-email-error" className="mt-1 text-xs text-rose">{errors.email}</p>}
         </div>
 
         <div className="sm:col-span-2">
