@@ -29,9 +29,19 @@ html:has(#quick-book-calendar[open], #quick-book-guests[open]) {
   overflow: hidden;
 }
 
+@media (width < 40rem) {
+  body:has([data-bottom-bar="site"]) > #site-footer {
+    padding-bottom: calc(3.125rem + max(0.6rem, env(safe-area-inset-bottom)));
+  }
+}
+
 @media (width < 64rem) {
   html:has(#mobile-nav) {
     overflow: hidden;
+  }
+
+  body:has([data-bottom-bar="reservation"]) > #site-footer {
+    padding-bottom: calc(6.25rem + max(0.75rem, env(safe-area-inset-bottom)));
   }
 }
 

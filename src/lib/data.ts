@@ -481,37 +481,16 @@ export function runsOn(exp: Experience, isoDate: string) {
 // ——— Multi-page site navigation & editorial content ———
 
 export const siteNav = [
-  {
-    href: "/experiences",
-    label: "Dining",
-    description: "Sunset buffet, eight-course tasting & Sky Bar",
-  },
-  {
-    href: "/menu",
-    label: "Menus",
-    description: "Dishes, pairings, prices & dietary filters",
-  },
-  {
-    href: "/spaces",
-    label: "Rooms & Rooftop",
-    description: "Level 60 salon, Level 61 dining rooms & Level 62 Sky Deck",
-  },
-  {
-    href: "/events",
-    label: "Private Events",
-    description: "The Orchid suite, floor buyouts & event enquiries",
-  },
-  {
-    href: "/visit",
-    label: "Visit",
-    description: "Directions, hours, dress code & guest guide",
-  },
+  { href: "/experiences", label: "Dining" },
+  { href: "/menu", label: "Menus" },
+  { href: "/spaces", label: "Rooms & Rooftop" },
+  { href: "/events", label: "Private Events" },
+  { href: "/visit", label: "Visit" },
 ] as const;
 
 export type FloorAtmosphereItem = {
-  id: string;
-  floorBadge: string;
-  shortTab: string;
+  id: ZoneId | "salon-60";
+  level: 60 | 61 | 62;
   name: string;
   moodLabel: string;
   description: string;
@@ -534,8 +513,7 @@ export type FloorAtmosphereItem = {
 export const floorAtmospheres: FloorAtmosphereItem[] = [
   {
     id: "rooftop",
-    floorBadge: "Level 62 · Open-Air Crown",
-    shortTab: "L62 · Sky Deck",
+    level: 62,
     name: "Sky Deck Rooftop Bar",
     moodLabel: "Twilight Indigo · 360° Breeze",
     description:
@@ -555,8 +533,7 @@ export const floorAtmospheres: FloorAtmosphereItem[] = [
   },
   {
     id: "outdoor",
-    floorBadge: "Level 61 · River Balustrade",
-    shortTab: "L61 · Terrace",
+    level: 61,
     name: "Riverside Terrace",
     moodLabel: "Golden Hour Amber · Riverfront",
     description:
@@ -576,8 +553,7 @@ export const floorAtmospheres: FloorAtmosphereItem[] = [
   },
   {
     id: "indoor",
-    floorBadge: "Level 61 · Main Dining Floor",
-    shortTab: "L61 · Glass Room",
+    level: 61,
     name: "Glass Dining Room",
     moodLabel: "Candlelit Obsidian · Open Kitchen",
     description:
@@ -597,8 +573,7 @@ export const floorAtmospheres: FloorAtmosphereItem[] = [
   },
   {
     id: "vip",
-    floorBadge: "Level 61 · North Corner Suite",
-    shortTab: "L61 · The Orchid",
+    level: 61,
     name: "The Orchid Private Suite",
     moodLabel: "Emerald & Teak · Private Host",
     description:
@@ -618,8 +593,7 @@ export const floorAtmospheres: FloorAtmosphereItem[] = [
   },
   {
     id: "salon-60",
-    floorBadge: "Level 60 · Private Event Floor",
-    shortTab: "L60 · River Salon",
+    level: 60,
     name: "Level 60 River Salon",
     moodLabel: "Warm Bronze · Exclusive Receptions",
     description:
@@ -751,39 +725,24 @@ export const eveningMoments = [
 export const spaceSpecs: Record<
   ZoneId,
   {
-    level: string;
     orientation: string;
-    climate: string;
-    atmosphere: string;
     bestFor: string;
   }
 > = {
   indoor: {
-    level: "Level 61 · Main floor",
     orientation: "West & south river-facing glass",
-    climate: "Climate-controlled (22°C)",
-    atmosphere: "Warm candlelight, acoustic ceiling, open finishing kitchen at the centre",
     bestFor: "Tasting dinners, rainy evenings and multi-generational tables",
   },
   outdoor: {
-    level: "Level 61 · River edge",
     orientation: "Unobstructed west sunset view",
-    climate: "Open-air breeze with recessed fans & automatic rain backup indoors",
-    atmosphere: "Lantern-lit two-tops and four-tops right against the glass balustrade",
     bestFor: "17:30 sunset bookings, anniversaries and golden-hour photography",
   },
   rooftop: {
-    level: "Level 62 · Upper crown",
     orientation: "360° river & Bangkok skyline",
-    climate: "Open-air lounge deck (18+ only)",
-    atmosphere: "Low sofas, backlit bar counter and curated downtempo vinyl sets",
     bestFor: "Pre-dinner spritzes, spontaneous date nights and late-night drinks",
   },
   vip: {
-    level: "Level 61 · North corner suite",
     orientation: "Private two-wall panorama over Sathorn & the bend",
-    climate: "Independent climate, lighting & sound controls",
-    atmosphere: "Single long teak table for 6–14 with dedicated sommelier and host",
     bestFor: "Birthdays, family reunions, board dinners and proposals",
   },
 };
@@ -907,6 +866,6 @@ export const homeFaqs = [
   {
     question: "Can I change or cancel my reservation online?",
     answer:
-      "Yes — use Manage booking in the header anytime to modify your time, party size or notes up to 4 hours before dining (48 hours for The Orchid private suite).",
+      "Use your private Manage booking link to change the date or time, or cancel. Online changes and cancellations close 4 hours before dining (48 hours for The Orchid private suite).",
   },
 ];

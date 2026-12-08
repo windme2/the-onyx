@@ -861,7 +861,7 @@ export function BookingFlow() {
       </div>
 
       {step === 1 && (
-        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-pearl/10 bg-night/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-lg lg:hidden">
+        <div data-bottom-bar="reservation" className="fixed inset-x-0 bottom-0 z-30 border-t border-pearl/10 bg-night/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-lg lg:hidden">
           <div className="mx-auto flex max-w-2xl items-center gap-3">
             {mobileSummary}
             <PrimaryButton step={1} canContinue={canContinue} submitting={submitting} onContinue={goToDetails} />

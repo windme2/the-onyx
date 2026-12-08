@@ -159,18 +159,6 @@ export function SiteHeader() {
             aria-label="Mobile"
             className="absolute inset-x-0 top-full h-[calc(100dvh-var(--site-header-height))] overflow-y-auto overscroll-contain bg-night px-5 pt-3 pb-10 lg:hidden"
           >
-            <Link
-              href="/"
-              aria-current={onHome ? "page" : undefined}
-              onClick={() => setOpen(false)}
-              className={`flex items-baseline justify-between border-b border-pearl/10 py-4 ${
-                onHome ? "text-champagne" : "text-pearl"
-              }`}
-            >
-              <span className="font-display text-2xl">Overview</span>
-              <span className="text-xs text-mist">Home</span>
-            </Link>
-
             {siteNav.map((item) => {
               const active = isActivePath(pathname, item.href);
               return (
@@ -179,19 +167,9 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className="block border-b border-pearl/10 py-4"
+                  className={`block border-b border-pearl/10 py-4 font-display text-3xl ${active ? "text-champagne" : "text-pearl"}`}
                 >
-                  <span className="flex items-center justify-between gap-3">
-                    <span className={`font-display text-3xl ${active ? "text-champagne" : "text-pearl"}`}>
-                      {item.label}
-                    </span>
-                    {active && (
-                      <span className="rounded-full border border-champagne/40 bg-champagne/10 px-2.5 py-0.5 text-xs text-champagne">
-                        Current
-                      </span>
-                    )}
-                  </span>
-                  <span className="mt-1 block text-xs text-mist">{item.description}</span>
+                  {item.label}
                 </Link>
               );
             })}
@@ -212,17 +190,13 @@ export function SiteHeader() {
                 Manage a booking
               </Link>
             </div>
-
-            <div className="mt-8 border-t border-pearl/10 pt-5 text-sm text-mist">
-              <p>{restaurant.floors} · Open daily from 17:00</p>
-            </div>
           </nav>
         )}
       </header>
 
       {/* Thumb-reach actions on phones for subpages */}
       {!onHome && !onReserve && !open && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-pearl/10 bg-night/95 px-4 pt-2.5 pb-[max(0.6rem,env(safe-area-inset-bottom))] backdrop-blur-lg sm:hidden">
+        <div data-bottom-bar="site" className="fixed inset-x-0 bottom-0 z-40 border-t border-pearl/10 bg-night/95 px-4 pt-2.5 pb-[max(0.6rem,env(safe-area-inset-bottom))] backdrop-blur-lg sm:hidden">
           <div className="flex gap-2.5">
             <Link
               href={onMenu ? "/experiences" : "/menu"}

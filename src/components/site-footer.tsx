@@ -4,7 +4,7 @@ import { Logo } from "./site-header";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-pearl/10 bg-night pb-28 sm:pb-0">
+    <footer id="site-footer" className="border-t border-pearl/10 bg-night">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.35fr_0.9fr_1fr_1fr] lg:px-8 lg:py-20">
         <div className="col-span-2 lg:col-span-1">
           <Link href="/" aria-label={`${restaurant.name}, home`}>
@@ -25,11 +25,6 @@ export function SiteFooter() {
         <div>
           <h2 className="font-display text-xl">Explore</h2>
           <ul className="mt-4 space-y-2.5 text-sm text-pearl/80">
-            <li>
-              <Link href="/" className="transition-colors hover:text-pearl">
-                Overview
-              </Link>
-            </li>
             {siteNav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="transition-colors hover:text-pearl">

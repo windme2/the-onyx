@@ -18,11 +18,11 @@ import {
 
 const exploreCards = [
   {
-    eyebrow: "Levels 61 & 62",
+    eyebrow: "Levels 60–62",
     title: "Rooms & rooftop views",
-    body: "Compare table sizes, sunset angles and our automatic indoor rain backup across all four dining rooms.",
+    body: "Explore the River Salon, dining rooms and Sky Deck, grouped by floor.",
     href: "/spaces",
-    cta: "Compare all rooms",
+    cta: "Explore the floors",
     image: unsplash("1578474846511-04ba529f0b88", 1200),
     imageAlt: "Candlelit tables inside a glass-walled high-rise dining room",
   },
@@ -107,12 +107,12 @@ export default function Home() {
       {/* Editorial overview of the three dining concepts */}
       <section className="py-18 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-pearl/15 pt-8">
-            <div>
+          <div className="flex flex-col gap-4 border-t border-pearl/15 pt-8 md:flex-row md:flex-wrap md:items-end md:justify-between">
+            <div className="min-w-0">
               <p className="text-xs font-medium tracking-[0.14em] text-champagne uppercase">Three ways to dine</p>
-              <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">An evening at The Onyx</h2>
+              <h2 className="mt-2 font-display text-3xl leading-tight text-balance sm:text-5xl">An evening at The Onyx</h2>
             </div>
-            <div className="flex flex-wrap items-center gap-6 text-sm">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-0 text-sm sm:gap-x-6">
               <Link
                 href="/experiences"
                 className="inline-flex min-h-11 items-center font-medium text-champagne underline-offset-4 hover:underline"
@@ -128,9 +128,9 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 lg:mt-10 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-3">
             {experiences.map((experience, idx) => (
-              <Reveal key={experience.id} delay={idx * 90}>
+              <Reveal key={experience.id} delay={idx * 90} className="min-w-0">
                 <ParallaxOffset direction={idx === 1 ? "down" : "up"}>
                   <ExperienceSummaryCard experience={experience} />
                 </ParallaxOffset>
@@ -332,7 +332,7 @@ function ExperienceSummaryCard({ experience }: { experience: Experience }) {
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
       </div>
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
         <p className="text-xs font-medium tracking-[0.12em] text-champagne uppercase">{experience.short}</p>
         <h3 className="mt-2 font-display text-2xl leading-snug sm:text-3xl">{pick.title}</h3>
         <p className="mt-2.5 text-sm leading-relaxed text-pearl/80">{experience.description}</p>
