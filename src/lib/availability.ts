@@ -34,6 +34,10 @@ type BookingRow = Schedule & Guests & {
   cancelled: number;
 };
 type Occupied = { time: string; duration: number };
+type OccupiedBooking = Occupied & { zone: ZoneId };
+type Occupancy = Map<ZoneId, Occupied[]>;
+
+const indoorDiningRoom = zones.find(({ id }) => id === "indoor")!;
 
 let database: DatabaseSync | undefined;
 
@@ -119,9 +123,22 @@ function occupiedTables(bookings: Occupied[], start: number, end: number) {
   return peak;
 }
 
-function tablesAt(zone: Zone, experience: Experience, occupied: Occupied[], time: string) {
+function addOccupancy(occupancy: Occupancy, booking: OccupiedBooking) {
+  // A Riverside Terrace booking holds a table in both rooms for the same interval.
+  const heldZones: ZoneId[] = booking.zone === "outdoor" ? ["outdoor", "indoor"] : [booking.zone];
+  for (const zone of heldZones) {
+    const bookings = occupancy.get(zone) ?? [];
+    bookings.push(booking);
+    occupancy.set(zone, bookings);
+  }
+}
+
+function tablesAt(zone: Zone, experience: Experience, occupancy: Occupancy, time: string) {
   const start = minutes(time);
-  return Math.max(0, zone.tables - occupiedTables(occupied, start, start + experience.durationMinutes));
+  const end = start + experience.durationMinutes;
+  const remaining = (room: Zone) => Math.max(0, room.tables - occupiedTables(occupancy.get(room.id) ?? [], start, end));
+  const tables = remaining(zone);
+  return zone.id === "outdoor" ? Math.min(tables, remaining(indoorDiningRoom)) : tables;
 }
 
 export function getCalendar(experience: Experience, party: number, zoneId?: ZoneId) {
@@ -129,24 +146,26 @@ export function getCalendar(experience: Experience, party: number, zoneId?: Zone
   const compatible = zones.filter((zone) =>
     (!zoneId || zone.id === zoneId) && zone.serves.includes(experience.id) && party >= zone.party[0] && party <= zone.party[1],
   );
+  // With both rooms selected, each terrace booking uses the same pool of indoor tables.
+  const includesIndoor = compatible.some(({ id }) => id === "indoor");
+  const countedZones = compatible.filter(({ id }) => id !== "outdoor" || !includesIndoor);
   const occupied = compatible.length ? db().prepare(`
     SELECT date, zone, time, duration FROM reservations
     WHERE date BETWEEN ? AND ? AND cancelled = 0
-  `).all(dates[0], dates[dates.length - 1]) as (Occupied & { date: string; zone: ZoneId })[] : [];
-  const byDayAndZone = new Map<string, Occupied[]>();
+  `).all(dates[0], dates[dates.length - 1]) as (OccupiedBooking & { date: string })[] : [];
+  const byDay = new Map<string, Occupancy>();
   for (const booking of occupied) {
-    const key = `${booking.date}|${booking.zone}`;
-    const sameZone = byDayAndZone.get(key) ?? [];
-    sameZone.push(booking);
-    byDayAndZone.set(key, sameZone);
+    const occupancy = byDay.get(booking.date) ?? new Map();
+    addOccupancy(occupancy, booking);
+    byDay.set(booking.date, occupancy);
   }
 
   return Object.fromEntries(dates.map((date): [string, DayStatus] => {
     const times = experience.times.filter((time) => !isPast(date, time));
     if (!runsOn(experience, date) || times.length === 0) return [date, "closed"];
+    const occupancy = byDay.get(date) ?? new Map();
     const mostTables = Math.max(...times.map((time) =>
-      compatible.reduce((total, zone) =>
-        total + tablesAt(zone, experience, byDayAndZone.get(`${date}|${zone.id}`) ?? [], time), 0),
+      countedZones.reduce((total, zone) => total + tablesAt(zone, experience, occupancy, time), 0),
     ));
     return [date, mostTables > 2 ? "open" : mostTables > 0 ? "few" : "full"];
   }));
@@ -159,14 +178,19 @@ export function getSlots(date: string, zoneId: ZoneId, experienceId: ExperienceI
   if (!zone || !exp || !zone.serves.includes(exp.id) || !runsOn(exp, date)) return [];
 
   const fits = party >= zone.party[0] && party <= zone.party[1];
-  const occupied = fits
-    ? db().prepare("SELECT time, duration FROM reservations WHERE date = ? AND zone = ? AND cancelled = 0 AND code <> ?")
-        .all(date, zoneId, exceptCode) as Occupied[]
-    : [];
+  const occupancy: Occupancy = new Map();
+  if (fits) {
+    const relatedZone = zoneId === "outdoor" ? "indoor" : zoneId === "indoor" ? "outdoor" : zoneId;
+    const bookings = db().prepare(`
+      SELECT zone, time, duration FROM reservations
+      WHERE date = ? AND zone IN (?, ?) AND cancelled = 0 AND code <> ?
+    `).all(date, zoneId, relatedZone, exceptCode) as OccupiedBooking[];
+    for (const booking of bookings) addOccupancy(occupancy, booking);
+  }
 
   return exp.times.map((time) => {
     const past = isPast(date, time);
-    const tablesLeft = past || !fits ? 0 : tablesAt(zone, exp, occupied, time);
+    const tablesLeft = past || !fits ? 0 : tablesAt(zone, exp, occupancy, time);
     return {
       time,
       tablesLeft,
