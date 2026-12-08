@@ -118,41 +118,69 @@ export function FloorAtmosphere({
           aria-label="Choose a floor or dining space"
           onKeyDown={(event) => {
             const last = floorAtmospheres.length - 1;
+            const previous = activeIndex === 0 ? last : activeIndex - 1;
+            const next = activeIndex === last ? 0 : activeIndex + 1;
             const navMap: Partial<Record<string, number>> = {
-              ArrowLeft: activeIndex === 0 ? last : activeIndex - 1,
-              ArrowRight: activeIndex === last ? 0 : activeIndex + 1,
+              ArrowLeft: previous,
+              ArrowUp: previous,
+              ArrowRight: next,
+              ArrowDown: next,
               Home: 0,
               End: last,
             };
             const nextIdx = navMap[event.key];
             if (nextIdx === undefined) return;
             event.preventDefault();
-            const next = floorAtmospheres[nextIdx];
-            setActiveId(next.id);
-            document.getElementById(`atmosphere-tab-${next.id}`)?.focus();
+            const target = floorAtmospheres[nextIdx];
+            setActiveId(target.id);
+            document.getElementById(`atmosphere-tab-${target.id}`)?.focus();
           }}
-          className="no-scrollbar mt-8 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap"
+          className="mt-7 overflow-hidden rounded-2xl border border-pearl/15 bg-night/60 backdrop-blur-md sm:mt-8 sm:flex sm:flex-wrap sm:gap-2 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-transparent sm:backdrop-blur-none"
         >
-          {floorAtmospheres.map((space) => {
-            const selected = space.id === current.id;
+          {/* Phones: an elevation stack, top floor first. Larger screens: one row of pills. */}
+          {elevations.map((el) => {
+            const floorActive = el.matchIds.includes(current.id);
             return (
-              <button
-                key={space.id}
-                id={`atmosphere-tab-${space.id}`}
-                type="button"
-                role="tab"
-                tabIndex={selected ? 0 : -1}
-                aria-selected={selected}
-                aria-controls="atmosphere-stage-panel"
-                onClick={() => setActiveId(space.id)}
-                className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-xs font-medium transition-all sm:px-5 sm:text-sm ${
-                  selected
-                    ? "border-champagne bg-champagne text-night shadow-lg"
-                    : "border-pearl/25 bg-night/55 text-pearl/85 backdrop-blur-sm hover:border-pearl/60 hover:text-pearl"
-                }`}
+              <div
+                key={el.level}
+                className="grid grid-cols-[3.25rem_minmax(0,1fr)] items-center gap-3 border-b border-pearl/10 px-3 py-2.5 last:border-b-0 sm:contents"
               >
-                {space.shortTab}
-              </button>
+                <span
+                  aria-hidden="true"
+                  className={`justify-self-start rounded px-1.5 py-0.5 font-mono text-xs font-semibold transition-colors sm:hidden ${
+                    floorActive ? "bg-champagne text-night" : "bg-pearl/10 text-mist"
+                  }`}
+                >
+                  L{el.level}
+                </span>
+                <div className="flex flex-wrap gap-2 sm:contents">
+                  {floorAtmospheres
+                    .filter((space) => el.matchIds.includes(space.id))
+                    .map((space) => {
+                      const selected = space.id === current.id;
+                      return (
+                        <button
+                          key={space.id}
+                          id={`atmosphere-tab-${space.id}`}
+                          type="button"
+                          role="tab"
+                          tabIndex={selected ? 0 : -1}
+                          aria-selected={selected}
+                          aria-controls="atmosphere-stage-panel"
+                          onClick={() => setActiveId(space.id)}
+                          className={`min-h-11 shrink-0 rounded-full border px-4 py-2 text-sm font-medium transition-all sm:px-5 ${
+                            selected
+                              ? "border-champagne bg-champagne text-night shadow-lg"
+                              : "border-pearl/25 bg-night/55 text-pearl/85 backdrop-blur-sm hover:border-pearl/60 hover:text-pearl"
+                          }`}
+                        >
+                          <span className="sm:hidden">{space.shortTab.split(" · ")[1] ?? space.shortTab}</span>
+                          <span className="hidden sm:inline">{space.shortTab}</span>
+                        </button>
+                      );
+                    })}
+                </div>
+              </div>
             );
           })}
         </div>

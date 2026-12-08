@@ -28,13 +28,13 @@ import { useAvailability } from "@/lib/use-availability";
 import { useBookingCalendar } from "@/lib/use-booking-calendar";
 import { useToday } from "@/lib/use-client-values";
 
-const fieldLabel = "block text-sm font-medium leading-tight text-pearl/85";
+const fieldLabel = "block text-xs font-medium leading-tight text-pearl/85 sm:text-sm";
 const fieldControl =
-  "min-h-12 w-full min-w-0 rounded-lg border border-pearl/25 bg-night/75 font-medium text-pearl shadow-inner transition-colors hover:border-champagne/50";
+  "min-h-11 w-full min-w-0 rounded-lg border border-pearl/25 bg-night/75 font-medium text-pearl shadow-inner transition-colors hover:border-champagne/50 sm:min-h-12";
 const stepperButton =
   "grid size-11 shrink-0 place-items-center rounded-md text-lg text-champagne hover:bg-pearl/5 disabled:text-mist/45";
 const primary =
-  "inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-lg bg-champagne px-5 text-sm font-medium text-night transition-colors hover:bg-champagne-2 disabled:border disabled:border-pearl/10 disabled:bg-pearl/5 disabled:text-mist";
+  "inline-flex min-h-11 w-full items-center justify-center gap-3 rounded-lg bg-champagne sm:min-h-12 px-5 text-sm font-medium text-night transition-colors hover:bg-champagne-2 disabled:border disabled:border-pearl/10 disabled:bg-pearl/5 disabled:text-mist";
 const timeGrid = "grid grid-cols-4 gap-2 sm:grid-cols-7";
 const dialogStyle =
   "m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto overscroll-contain rounded-2xl border border-pearl/20 bg-night-2 p-4 text-pearl shadow-2xl backdrop:bg-black/70 sm:p-5";
@@ -183,7 +183,7 @@ export function QuickBook() {
     <section
       id="find-a-table"
       aria-labelledby="quick-book-title"
-      className="relative scroll-mt-20 overflow-hidden rounded-2xl border border-champagne/30 bg-linear-to-b from-night-3/95 via-night-2 to-night-2 px-4 pt-4 pb-5 font-sans shadow-[0_32px_90px_-18px_rgba(0,0,0,0.95),0_0_48px_-16px_rgba(205,177,133,0.18)] ring-1 ring-pearl/10 ring-inset backdrop-blur-md sm:scroll-mt-24 sm:px-7 sm:pt-5 sm:pb-6"
+      className="relative scroll-mt-20 overflow-hidden rounded-2xl border border-champagne/30 bg-linear-to-b from-night-3/95 via-night-2 to-night-2 px-4 pt-3.5 pb-4 font-sans shadow-[0_32px_90px_-18px_rgba(0,0,0,0.95),0_0_48px_-16px_rgba(205,177,133,0.18)] ring-1 ring-pearl/10 ring-inset backdrop-blur-md sm:scroll-mt-24 sm:px-7 sm:pt-5 sm:pb-6"
     >
       <div
         aria-hidden="true"
@@ -192,7 +192,7 @@ export function QuickBook() {
       <div className="flex flex-wrap items-center justify-between gap-x-3">
         <h2
           id="quick-book-title"
-          className="text-2xl leading-tight font-semibold tracking-tight sm:text-[1.75rem]"
+          className="text-xl leading-tight font-semibold tracking-tight sm:text-[1.75rem]"
         >
           Find a table
         </h2>
@@ -209,10 +209,10 @@ export function QuickBook() {
       </div>
       {demoError && <p className="mt-1 text-sm text-amber" role="status">{demoError}</p>}
 
-      <div className="mt-3 grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-end gap-x-3 gap-y-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,0.82fr)_minmax(0,0.7fr)_minmax(0,1.05fr)] lg:gap-4">
+      <div className="mt-2 grid grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] items-end gap-x-3 gap-y-3 sm:mt-3 sm:gap-y-4 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,0.82fr)_minmax(0,0.7fr)_minmax(0,1.05fr)] lg:gap-4">
         <fieldset className="col-span-2 min-w-0 lg:col-span-1">
           <legend className={fieldLabel}>Experience</legend>
-          <div className="mt-2 flex min-h-12 gap-0.5 rounded-lg border border-pearl/25 bg-night/75 p-0.5 shadow-inner">
+          <div className="mt-1.5 flex min-h-11 gap-0.5 rounded-lg sm:mt-2 sm:min-h-12 border border-pearl/25 bg-night/75 p-0.5 shadow-inner">
             {experiences.map((item) => (
               <button
                 key={item.id}
@@ -243,7 +243,7 @@ export function QuickBook() {
             aria-controls="quick-book-calendar"
             aria-label={date ? `Choose date, ${longDate(date)}` : "Choose date"}
             onClick={openCalendar}
-            className={`mt-2 flex items-center justify-between gap-1.5 px-2.5 text-left text-base sm:px-3 ${fieldControl}`}
+            className={`mt-1.5 flex items-center justify-between gap-1.5 px-2.5 sm:mt-2 text-left text-base sm:px-3 ${fieldControl}`}
           >
             <span>
               {date
@@ -273,7 +273,7 @@ export function QuickBook() {
             aria-controls="quick-book-guests"
             aria-label={`Guests, ${guestLabel(adults, children)}`}
             onClick={openGuests}
-            className={`mt-2 flex items-center justify-between gap-1.5 px-2.5 text-left text-base sm:px-3 ${fieldControl}`}
+            className={`mt-1.5 flex items-center justify-between gap-1.5 px-2.5 sm:mt-2 text-left text-base sm:px-3 ${fieldControl}`}
           >
             <span className="tabular-nums">
               {party} {party === 1 ? "guest" : "guests"}
@@ -286,7 +286,7 @@ export function QuickBook() {
           <label htmlFor="quick-book-seat" className={fieldLabel}>
             Seating
           </label>
-          <div className="relative mt-2">
+          <div className="relative mt-1.5 sm:mt-2">
             <select
               id="quick-book-seat"
               aria-describedby={
@@ -332,14 +332,14 @@ export function QuickBook() {
         </p>
       )}
 
-      <div className="mt-5 border-t border-pearl/10 pt-4">
+      <div className="mt-4 border-t border-pearl/10 pt-3 sm:mt-5 sm:pt-4">
         <div className="flex flex-wrap items-baseline justify-between gap-x-3">
           <h3 id="quick-book-times" className="text-base font-semibold">
             Available times
           </h3>
           <p className="text-xs text-mist">Bangkok time</p>
         </div>
-        <div className="mt-3" aria-busy={!slots && !error}>
+        <div className="mt-2.5 sm:mt-3" aria-busy={!slots && !error}>
           {error ? (
             <div className="text-sm text-amber">
               <p role="status">Couldn&apos;t check available times.</p>
@@ -360,7 +360,7 @@ export function QuickBook() {
                 {exp.times.map((time) => (
                   <span
                     key={time}
-                    className="h-12 rounded-lg border border-pearl/10 bg-pearl/[0.03]"
+                    className="h-11 rounded-lg border border-pearl/10 sm:h-12 bg-pearl/[0.03]"
                   />
                 ))}
               </div>
@@ -427,7 +427,7 @@ export function QuickBook() {
                     disabled={!slots}
                     aria-pressed={selected}
                     onClick={() => setTime(slot.time)}
-                    className={`grid min-h-12 min-w-0 content-center justify-items-center rounded-lg border px-1 py-1.5 text-base tabular-nums transition-colors ${
+                    className={`grid min-h-11 min-w-0 content-center justify-items-center rounded-lg border px-1 py-1 sm:min-h-12 sm:py-1.5 text-base tabular-nums transition-colors ${
                       selected
                         ? "border-champagne bg-champagne/15 text-champagne"
                         : "border-pearl/20 bg-night/50 text-pearl enabled:hover:border-champagne/70 disabled:opacity-55"
@@ -459,7 +459,7 @@ export function QuickBook() {
         </p>
       )}
 
-      <div className="mt-5 flex flex-col gap-3 border-t border-pearl/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-4 flex flex-col gap-2.5 border-t border-pearl/10 pt-3 sm:mt-5 sm:gap-3 sm:pt-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           {total === null ? (
             <p className="text-sm font-medium">{exp.price.label}</p>

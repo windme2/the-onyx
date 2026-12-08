@@ -81,18 +81,19 @@ export default function Home() {
             Seven live buffet kitchens, an eight-course tasting menu by Chef Laila Okafor and open-air cocktails above
             the bend of the Chao Phraya.
           </p>
-          <div className="rise-3 mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="rise-3 mt-8 flex items-center gap-2.5 sm:gap-3.5">
             <Link
               href="/experiences"
-              className="inline-flex min-h-12 items-center justify-center rounded-full bg-pearl px-6 py-3 text-sm font-medium text-night shadow-lg transition-all duration-200 hover:bg-pearl-2 active:scale-[0.98]"
+              className="inline-flex min-h-12 items-center justify-center rounded-full bg-pearl px-4 py-3 text-sm whitespace-nowrap sm:px-6 font-medium text-night shadow-lg transition-all duration-200 hover:bg-pearl-2 active:scale-[0.98]"
             >
               Explore dining
             </Link>
             <Link
               href="/menu"
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-pearl/35 bg-night/45 px-6 py-3 text-sm font-medium text-pearl backdrop-blur-sm transition-all duration-200 hover:border-pearl hover:bg-night/65 active:scale-[0.98]"
+              className="inline-flex min-h-12 items-center justify-center rounded-full border border-pearl/35 bg-night/45 px-4 py-3 text-sm whitespace-nowrap sm:px-6 font-medium text-pearl backdrop-blur-sm transition-all duration-200 hover:border-pearl hover:bg-night/65 active:scale-[0.98]"
             >
-              Browse seasonal menus
+              Browse <span className="hidden min-[375px]:inline">&nbsp;seasonal&nbsp;</span>
+              <span className="min-[375px]:hidden">&nbsp;</span>menus
             </Link>
           </div>
         </div>
