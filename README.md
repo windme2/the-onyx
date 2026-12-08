@@ -45,7 +45,7 @@ There's nothing to configure for local use. All of these are optional; put them 
 
 | Variable               | What it's for                                                                                                                                                 |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | The absolute URL used for share images. On Vercel the production URL is picked up automatically; elsewhere it falls back to `http://localhost:3000`.         |
+| `NEXT_PUBLIC_SITE_URL` | The public HTTPS origin used for share images. Vercel supplies the hostname automatically. Set this when deploying to another host.                               |
 | `ONYX_DB_PATH`         | Where the SQLite database lives. Defaults to `.the-onyx/reservations.sqlite`, or `/tmp/the-onyx/` on Vercel.                                                   |
 | `RESEND_API_KEY`       | A Resend sending key. Without it, no email is sent and the confirmation page gives the private link instead.                                                  |
 | `ONYX_EMAIL_FROM`      | The sender address, on a domain verified with Resend.                                                                                                         |

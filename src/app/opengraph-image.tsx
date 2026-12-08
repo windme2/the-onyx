@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { restaurant } from "@/lib/data";
 
-export const alt = `${restaurant.name} | Rooftop dining on ${restaurant.floor}, Bangkok`;
+export const alt = `${restaurant.name} | Rooftop dining across ${restaurant.floors}, Bangkok`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -41,7 +41,7 @@ export default async function OpenGraphImage() {
           </div>
           <div style={{ display: "flex", flexDirection: "column", maxWidth: 720 }}>
             <span style={{ fontFamily: "Instrument Sans", fontSize: 22, letterSpacing: 4, color: "#cdb185" }}>
-              {`${restaurant.floor.toUpperCase()} · BANGKOK`}
+              {`${restaurant.floors.toUpperCase()} · BANGKOK`}
             </span>
             <span style={{ fontFamily: "Bodoni Moda", fontSize: 76, lineHeight: 1.05, color: "#ffffff", marginTop: 20 }}>
               {restaurant.tagline}

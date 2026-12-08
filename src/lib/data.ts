@@ -11,7 +11,7 @@ export const restaurant = {
   mapHref: "https://maps.google.com/?q=Charoen+Krung+Road+Bang+Rak+Bangkok",
   lift: "Take the express lift from the Riverfront Tower lobby to Level 61.",
   parking: "Free valet parking for 3 hours",
-  tagline: "Dinner, sixty-one floors above the river.",
+  tagline: "Dinner above the Chao Phraya.",
   address: ["Riverfront Tower", "Charoen Krung Road", "Bangkok"],
   email: "reservations@onyx.example",
   hours: [

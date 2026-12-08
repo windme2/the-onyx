@@ -18,17 +18,17 @@ const instrument = Instrument_Sans({
   weight: ["400", "500", "600"],
 });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
-const defaultTitle = `${restaurant.name} | Rooftop dining on ${restaurant.floor}, Bangkok`;
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL;
+const metadataBase = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL ?? (vercelHost ? `https://${vercelHost}` : "http://localhost:3000"),
+);
+const defaultTitle = `${restaurant.name} | Rooftop dining across ${restaurant.floors}, Bangkok`;
 const description =
-  "Sunset dinner buffet, an eight-course tasting menu and a rooftop bar sixty-one floors above the Chao Phraya. See live table times and book in under a minute.";
+  `Sunset dinner buffet, an eight-course tasting menu and a rooftop bar across ${restaurant.floors} overlooking the Chao Phraya. See live table times and book in under a minute.`;
+const shareImage = { url: new URL("/opengraph-image", metadataBase), alt: defaultTitle };
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase,
   title: {
     default: defaultTitle,
     template: `${restaurant.name} | %s`,
@@ -41,11 +41,13 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description,
     locale: "en_GB",
+    images: [shareImage],
   },
   twitter: {
     card: "summary_large_image",
     title: defaultTitle,
     description,
+    images: [shareImage],
   },
 };
 
