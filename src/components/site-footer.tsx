@@ -5,8 +5,8 @@ import { Logo } from "./site-header";
 export function SiteFooter() {
   return (
     <footer className="border-t border-pearl/10 bg-night pb-28 sm:pb-0">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.35fr_0.9fr_1fr_1fr] lg:px-8 lg:py-20">
-        <div>
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.35fr_0.9fr_1fr_1fr] lg:px-8 lg:py-20">
+        <div className="col-span-2 lg:col-span-1">
           <Link href="/" aria-label={`${restaurant.name}, home`}>
             <Logo />
           </Link>
@@ -57,8 +57,8 @@ export function SiteFooter() {
           </dl>
         </div>
 
-        <div>
-          <h2 className="font-display text-xl">Find &amp; contact</h2>
+        <div className="col-span-2 lg:col-span-1">
+          <h2 className="font-display text-xl">Find us</h2>
           <address className="mt-4 text-sm leading-relaxed text-pearl/80 not-italic">
             {restaurant.address.map((line) => (
               <span key={line} className="block">
@@ -74,25 +74,12 @@ export function SiteFooter() {
           >
             Open in Google Maps
           </a>
-          <ul className="mt-4 space-y-1.5 text-sm text-pearl/85">
-            <li>
-              <a href={restaurant.phoneHref} className="hover:text-pearl">
-                {restaurant.phone}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${restaurant.email}`} className="break-all hover:text-pearl">
-                {restaurant.email}
-              </a>
-            </li>
-            <li className="text-mist">LINE {restaurant.line}</li>
-          </ul>
         </div>
       </div>
 
       <div className="border-t border-pearl/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-mist/80 sm:flex-row sm:justify-between lg:px-8">
-          <p>© 2026 {restaurant.name} {restaurant.floor}. All prices are net, including VAT and service charge.</p>
+          <p>© 2026 {restaurant.name} by windyoncloud</p>
           <Link href="/reserve/manage" className="text-champagne underline-offset-4 hover:underline">
             Manage a booking or recover your link
           </Link>
