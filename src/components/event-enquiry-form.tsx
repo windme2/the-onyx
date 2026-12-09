@@ -175,7 +175,7 @@ export function EventEnquiryForm() {
             aria-describedby={errors.venue ? "enquiry-venue-error" : undefined}
             value={venue}
             onChange={(e) => setVenue(e.target.value)}
-            className={inputStyle}
+            className={`select ${inputStyle} pr-11`}
           >
             {eventVenues.map((v) => (
               <option key={v.id} value={v.id}>
@@ -233,7 +233,7 @@ export function EventEnquiryForm() {
             id="enquiry-occasion"
             value={occasion}
             onChange={(e) => setOccasion(e.target.value)}
-            className={inputStyle}
+            className={`select ${inputStyle} pr-11`}
           >
             {occasions.map((item) => (
               <option key={item} value={item}>

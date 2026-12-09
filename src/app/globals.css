@@ -63,9 +63,26 @@ body {
   color: var(--color-night);
 }
 
-:focus-visible {
-  outline: 2px solid var(--color-champagne);
-  outline-offset: 3px;
+/* Layered so components can swap the ring for their own focus style
+   (e.g. a champagne border) with outline utilities */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 3px;
+  }
+}
+
+/* Minimal native select: drop the platform chrome, keep a thin chevron */
+@layer components {
+  .select {
+    appearance: none;
+    color-scheme: dark;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23a3abb9' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.875rem;
+    cursor: pointer;
+  }
 }
 
 /* Headings focused by script for screen readers aren't controls: no ring */

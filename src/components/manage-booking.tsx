@@ -318,7 +318,7 @@ function BookingDetails({ token }: { token: string }) {
                 </div>
                 <div className="min-w-0">
                   <label htmlFor="manage-time" className="text-sm">Time in Bangkok</label>
-                  <select id="manage-time" className={input} value={times.includes(selectedTime) ? selectedTime : ""} required disabled={!times.length || pending}
+                  <select id="manage-time" className={`select ${input} pr-11 sm:pr-11`} value={times.includes(selectedTime) ? selectedTime : ""} required disabled={!times.length || pending}
                     onChange={(event) => { setTime(event.target.value); setMessage(""); }}
                   >
                     <option value="">Choose a time</option>
