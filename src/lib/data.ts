@@ -16,7 +16,7 @@ export const restaurant = {
   email: "reservations@onyx.example",
   hours: [
     { label: "Dinner buffet", time: "17:30 – 22:30, daily" },
-    { label: "Tasting menu", time: "18:00 – 23:00, Wed – Sun" },
+    { label: "Tasting menu", time: "18:00 – 23:00, Wed\u00a0–\u2060\u00a0Sun" },
     { label: "Sky Bar", time: "17:00 – 01:00, daily" },
   ],
   dressCode:
