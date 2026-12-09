@@ -70,7 +70,7 @@ export default function Home() {
           className="absolute inset-0 -z-10 hidden bg-linear-to-r from-night/75 via-night/35 to-transparent md:block"
         />
 
-        <div className="relative mx-auto min-h-[29rem] max-w-7xl px-5 pt-14 pb-36 sm:px-8 sm:pt-20 md:min-h-[32rem] md:pt-24 md:pb-28 lg:min-h-[37rem] lg:pt-28 xl:pt-32">
+        <div className="relative mx-auto min-h-[29rem] max-w-7xl px-5 pt-10 pb-16 sm:px-8 sm:pt-12 sm:pb-24 md:min-h-[32rem] md:pt-14 md:pb-28 lg:min-h-[37rem] lg:pt-16">
           <p className="rise text-xs font-medium tracking-[0.16em] text-champagne uppercase sm:text-sm">
             Levels 60–62 · Chao Phraya River, Bangkok
           </p>
