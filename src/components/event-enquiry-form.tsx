@@ -51,6 +51,8 @@ export function EventEnquiryForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState<SubmittedEnquiry | null>(null);
 
+  const selectedVenue = eventVenues.find((v) => v.id === venue);
+
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (submitting) return;
@@ -169,21 +171,31 @@ export function EventEnquiryForm() {
           <label htmlFor="enquiry-venue" className="block text-sm font-medium text-pearl/90">
             Preferred space
           </label>
-          <select
-            id="enquiry-venue"
-            aria-invalid={Boolean(errors.venue)}
-            aria-describedby={errors.venue ? "enquiry-venue-error" : undefined}
-            value={venue}
-            onChange={(e) => setVenue(e.target.value)}
-            className={`select ${inputStyle} pr-11`}
-          >
-            {eventVenues.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.name} ({v.seated})
-              </option>
-            ))}
-            <option value="unsure">Not sure yet — advise based on our group</option>
-          </select>
+          {/* The native select stays on top (transparent) for touch, keyboard and screen readers;
+              the box underneath shows the choice and can wrap, which a select cannot. */}
+          <div className="select relative mt-1.5 min-h-12 w-full rounded-lg border border-pearl/20 bg-night py-2.5 pr-11 pl-3.5 text-pearl transition-colors hover:border-pearl/40 has-[select:focus]:border-champagne">
+            <div aria-hidden="true">
+              <span className="block text-base leading-snug">{selectedVenue?.name ?? "Not sure yet"}</span>
+              <span className="mt-0.5 block text-sm leading-snug text-mist">
+                {selectedVenue ? selectedVenue.seated : "We’ll advise based on your group"}
+              </span>
+            </div>
+            <select
+              id="enquiry-venue"
+              aria-invalid={Boolean(errors.venue)}
+              aria-describedby={errors.venue ? "enquiry-venue-error" : undefined}
+              value={venue}
+              onChange={(e) => setVenue(e.target.value)}
+              className="absolute inset-0 size-full scroll-mt-28 cursor-pointer appearance-none rounded-lg text-base opacity-0 [color-scheme:dark]"
+            >
+              {eventVenues.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name} ({v.seated})
+                </option>
+              ))}
+              <option value="unsure">Not sure yet — advise based on our group</option>
+            </select>
+          </div>
           {errors.venue && <p id="enquiry-venue-error" className="mt-1 text-xs text-rose">{errors.venue}</p>}
         </div>
 
