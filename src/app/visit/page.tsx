@@ -50,7 +50,7 @@ export default function VisitPage() {
       <section className="py-16 sm:py-24">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16 lg:px-8">
           {/* Venue summary card */}
-          <div className="rounded-2xl border border-pearl/15 bg-night-2 p-6 sm:p-8">
+          <div className="min-w-0 rounded-2xl border border-pearl/15 bg-night-2 p-6 sm:p-8">
             <p className="text-xs font-medium tracking-[0.14em] text-champagne uppercase">Location &amp; hours</p>
             <h2 className="mt-2 font-display text-3xl leading-tight sm:text-4xl">
               {restaurant.name} · {restaurant.floor}
@@ -91,9 +91,9 @@ export default function VisitPage() {
             </dl>
 
             <dl className="mt-6 space-y-2.5 border-t border-pearl/10 pt-6 text-sm">
-              <div className="flex justify-between gap-4">
+              <div className="flex flex-wrap justify-between gap-x-4 gap-y-1">
                 <dt className="text-mist">Reservations email</dt>
-                <dd>
+                <dd className="min-w-0 break-all">
                   <a href={`mailto:${restaurant.email}`} className="text-champagne underline-offset-4 hover:underline">
                     {restaurant.email}
                   </a>
