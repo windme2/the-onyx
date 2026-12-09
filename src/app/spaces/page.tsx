@@ -31,7 +31,7 @@ export default function SpacesPage() {
               </p>
               <Link
                 href="/events"
-                className="mt-4 inline-block text-sm font-medium text-champagne underline-offset-4 hover:underline"
+                className="mt-1 inline-flex min-h-11 items-center text-sm font-medium text-champagne underline-offset-4 hover:underline"
               >
                 Explore private dining &amp; buyouts
               </Link>

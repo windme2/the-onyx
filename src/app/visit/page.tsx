@@ -101,10 +101,10 @@ export default function VisitPage() {
               </div>
             </dl>
 
-            <div className="mt-6 border-t border-pearl/10 pt-5">
+            <div className="mt-6 border-t border-pearl/10 pt-2">
               <Link
                 href="/reserve/manage"
-                className="text-sm font-medium text-champagne underline-offset-4 hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-champagne underline-offset-4 hover:underline"
               >
                 Already booked? Manage or change your reservation
               </Link>
@@ -167,7 +167,7 @@ export default function VisitPage() {
                 Live table availability is updated in real time across all four rooms.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap">
               <Link
                 href="/reserve"
                 className="inline-flex min-h-12 items-center justify-center rounded-full bg-night px-7 py-3 text-sm font-medium text-pearl transition-colors hover:bg-night-3"

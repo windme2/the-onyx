@@ -7,16 +7,16 @@ export function SiteFooter() {
     <footer id="site-footer" className="border-t border-pearl/10 bg-night">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:gap-12 sm:py-16 lg:grid-cols-[1.35fr_0.9fr_1fr_1fr] lg:px-8 lg:py-20">
         <div className="col-span-2 lg:col-span-1">
-          <Link href="/" aria-label={`${restaurant.name}, home`}>
+          <Link href="/" aria-label={`${restaurant.name}, home`} className="inline-flex min-h-11 items-center">
             <Logo />
           </Link>
-          <p className="mt-5 max-w-xs text-sm leading-relaxed text-mist">
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-mist">
             {restaurant.lift} Saphan Taksin BTS, exit 3, is a six-minute walk away, or take the Chao Phraya Express boat
             to Sathorn Pier.
           </p>
           <Link
             href="/visit"
-            className="mt-4 inline-block text-sm text-champagne underline-offset-4 hover:underline"
+            className="mt-1 inline-flex min-h-11 items-center text-sm text-champagne underline-offset-4 hover:underline"
           >
             Directions, dress code &amp; guest guide
           </Link>
@@ -24,16 +24,16 @@ export function SiteFooter() {
 
         <div>
           <h2 className="font-display text-xl">Explore</h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-pearl/80">
+          <ul className="mt-2 text-sm text-pearl/80 lg:mt-4 lg:space-y-2.5">
             {siteNav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="transition-colors hover:text-pearl">
+                <Link href={item.href} className="inline-flex min-h-10 items-center transition-colors hover:text-pearl lg:min-h-0">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link href="/reserve" className="text-champagne transition-colors hover:text-champagne-2">
+              <Link href="/reserve" className="inline-flex min-h-10 items-center text-champagne transition-colors hover:text-champagne-2 lg:min-h-0">
                 Book a table
               </Link>
             </li>
@@ -62,7 +62,7 @@ export function SiteFooter() {
             ))}
           </address>
           <a
-            className="mt-3 inline-block text-sm text-champagne underline-offset-4 hover:underline"
+            className="mt-0.5 inline-flex min-h-11 items-center text-sm text-champagne underline-offset-4 hover:underline"
             href={restaurant.mapHref}
             target="_blank"
             rel="noreferrer"
@@ -73,9 +73,9 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-pearl/10">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-6 text-xs text-mist/80 sm:flex-row sm:justify-between lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col px-5 pt-6 pb-3 text-xs text-mist/80 sm:flex-row sm:items-center sm:justify-between sm:py-3 lg:px-8">
           <p>© 2026 {restaurant.name} by windyoncloud</p>
-          <Link href="/reserve/manage" className="text-champagne underline-offset-4 hover:underline">
+          <Link href="/reserve/manage" className="inline-flex min-h-11 items-center text-champagne underline-offset-4 hover:underline">
             Manage a booking or recover your link
           </Link>
         </div>
