@@ -44,7 +44,7 @@ export default function PrivateEventsPage() {
             From an intimate teak table for eight in The Orchid corner suite to closing the entire floor for a milestone
             celebration or wedding reception.
           </p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap sm:gap-4">
             <a
               href="#enquiry"
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-champagne px-7 py-3 text-sm font-medium text-night transition-colors hover:bg-champagne-2"

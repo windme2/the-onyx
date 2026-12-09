@@ -150,7 +150,7 @@ export default function ExperiencesPage() {
                     </div>
                   </dl>
 
-                  <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <div className="mt-7 grid gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4">
                     <Link
                       href={`/reserve?experience=${exp.id}&zone=${pick.zone}&time=${pick.time}`}
                       className="inline-flex min-h-12 items-center justify-center rounded-full bg-champagne px-7 py-3 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
@@ -165,7 +165,7 @@ export default function ExperiencesPage() {
                     </Link>
                     <Link
                       href="/spaces"
-                      className="inline-flex min-h-11 items-center text-sm text-champagne underline-offset-4 hover:underline"
+                      className="inline-flex min-h-11 items-center justify-self-start text-sm text-champagne underline-offset-4 hover:underline"
                     >
                       Compare rooms &amp; rooftop
                     </Link>
