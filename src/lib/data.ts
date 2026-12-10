@@ -1,6 +1,8 @@
 // Shared restaurant content, used by server and client components.
 // The Onyx is a fictional venue for this demo: replace names, prices and contacts before launch.
 
+import { BOOKING_DAYS } from "./dates";
+
 export const unsplash = (id: string, w = 1600) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
 
@@ -93,6 +95,13 @@ export const experiences: Experience[] = [
 
 /** Slots that catch the sunset over the river (Bangkok sunset is about 17:50 – 18:20 year-round). */
 export const sunsetTimes = ["17:30", "18:00"];
+
+/** The early-evening slots featured on the homepage sunset panel, each linking into /reserve at that time. */
+export const sunsetSlots = [
+  { time: "17:30", mood: "Sunset", note: "Seated as the sun drops behind the river bend", fillsFirst: true },
+  { time: "18:00", mood: "Golden hour", note: "Last light on the water and the temple spires", fillsFirst: false },
+  { time: "18:30", mood: "Blue hour", note: "The skyline switches on along the Chao Phraya", fillsFirst: false },
+];
 
 // ——— Seating areas ———
 
@@ -461,6 +470,13 @@ export const guestLabel = (adults: number, children: number) =>
 export function bookingChangeHours(zone: ZoneId) {
   return zone === "vip" ? 48 : 4;
 }
+
+/** What guests can do from their private link, listed beside the Manage booking lookup. */
+export const manageOnlineActions = [
+  { title: "Change the date or time", body: `Pick any open slot in the next ${BOOKING_DAYS} days.` },
+  { title: "Cancel your table", body: "Online until the change window below closes." },
+  { title: "Add it to your calendar", body: "Download a calendar file with the details." },
+];
 
 export function bookingPrice(exp: Experience, zone: Zone, date: string | null, adults: number, children: number) {
   if (!exp.price.adult) return null;

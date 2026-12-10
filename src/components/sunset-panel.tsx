@@ -1,16 +1,11 @@
 import Link from "next/link";
-import { sunsetTimes } from "@/lib/data";
+import { sunsetSlots, sunsetTimes } from "@/lib/data";
 import { Reveal } from "./reveal";
 
 // Quadratic arc the sun travels across the window; the sun sits at t = 0.82 (dropping toward the river).
 const ARC = "M20 120 Q160 -20 300 120";
 const SUN = { x: 250, y: 79 };
 
-const slots = [
-  { time: "17:30", mood: "Sunset", note: "Seated as the sun drops behind the river bend", hot: true },
-  { time: "18:00", mood: "Golden hour", note: "Last light on the water and the temple spires", hot: false },
-  { time: "18:30", mood: "Blue hour", note: "The skyline switches on along the Chao Phraya", hot: false },
-];
 
 export function SunsetPanel() {
   return (
@@ -54,7 +49,7 @@ export function SunsetPanel() {
         </svg>
 
         <ul className="mt-6 divide-y divide-pearl/10 border-t border-pearl/10">
-          {slots.map((slot) => (
+          {sunsetSlots.map((slot) => (
             <li key={slot.time}>
               <Link
                 href={`/reserve?time=${slot.time}`}
@@ -66,7 +61,7 @@ export function SunsetPanel() {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2 text-sm font-medium text-pearl">
                     {slot.mood}
-                    {sunsetTimes.includes(slot.time) && slot.hot && (
+                    {sunsetTimes.includes(slot.time) && slot.fillsFirst && (
                       <span className="rounded-full border border-amber/40 bg-amber/10 px-2 py-0.5 text-[0.6875rem] font-medium text-amber">
                         Fills first
                       </span>

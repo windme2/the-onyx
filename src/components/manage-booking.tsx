@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { downloadBookingCalendar } from "@/lib/booking-calendar-file";
-import { bookingChangeHours, bookingPrice, experiences, guestLabel, restaurant, thb, zones } from "@/lib/data";
+import { bookingChangeHours, bookingPrice, experiences, guestLabel, manageOnlineActions, restaurant, thb, zones } from "@/lib/data";
 import { BOOKING_DAYS, dayNum, isDateInBookingWindow, lastBookingDate, longDate, monthShort, weekday } from "@/lib/dates";
 import { refreshSavedBooking, removeSavedBooking, useSavedBookings } from "@/lib/saved-bookings";
 import { useToday } from "@/lib/use-client-values";
@@ -54,12 +54,6 @@ export function ManageBooking() {
   );
 }
 
-const onlineActions = [
-  { title: "Change the date or time", body: `Pick any open slot in the next ${BOOKING_DAYS} days.` },
-  { title: "Cancel your table", body: "Online until the change window below closes." },
-  { title: "Add it to your calendar", body: "Download a calendar file with the details." },
-];
-
 function ManageAside() {
   return (
     <aside aria-label="About managing a booking" className="min-w-0 lg:mt-3">
@@ -77,7 +71,7 @@ function ManageAside() {
 
       <h2 className="mt-8 text-xs font-medium tracking-[0.14em] text-champagne uppercase">What you can do online</h2>
       <ul className="mt-4 space-y-4">
-        {onlineActions.map((action, index) => (
+        {manageOnlineActions.map((action, index) => (
           <li key={action.title} className="flex gap-3.5">
             <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full border border-champagne/40 text-xs text-champagne tabular-nums">
               {index + 1}
