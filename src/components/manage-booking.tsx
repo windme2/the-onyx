@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { downloadBookingCalendar } from "@/lib/booking-calendar-file";
@@ -39,11 +40,78 @@ export function ManageBooking() {
           Loading booking…
         </p>
       ) : (
-        <div className="max-w-2xl">
-          <BookingLookup />
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-16">
+          <div className="min-w-0">
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-mist">
+              Move your table to another evening, change the time or cancel — all from your private booking link.
+            </p>
+            <BookingLookup />
+          </div>
+          <ManageAside />
         </div>
       )}
     </section>
+  );
+}
+
+const onlineActions = [
+  { title: "Change the date or time", body: `Pick any open slot in the next ${BOOKING_DAYS} days.` },
+  { title: "Cancel your table", body: "Online until the change window below closes." },
+  { title: "Add it to your calendar", body: "Download a calendar file with the details." },
+];
+
+function ManageAside() {
+  return (
+    <aside aria-label="About managing a booking" className="min-w-0 lg:mt-3">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border border-pearl/10">
+        <Image
+          src="/onyx-river-dining.webp"
+          alt="A candlelit table for two by the windows of the Level 61 dining room at dusk"
+          fill
+          sizes="(max-width: 1024px) 100vw, 24rem"
+          className="object-cover object-[62%_57%]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-linear-to-t from-night/85 via-night/10 to-transparent" />
+        <p className="absolute bottom-4 left-4 font-display text-xl text-pearl">Your table, your terms.</p>
+      </div>
+
+      <h2 className="mt-8 text-xs font-medium tracking-[0.14em] text-champagne uppercase">What you can do online</h2>
+      <ul className="mt-4 space-y-4">
+        {onlineActions.map((action, index) => (
+          <li key={action.title} className="flex gap-3.5">
+            <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full border border-champagne/40 text-xs text-champagne tabular-nums">
+              {index + 1}
+            </span>
+            <span>
+              <span className="block text-sm font-medium text-pearl">{action.title}</span>
+              <span className="mt-0.5 block text-sm text-mist">{action.body}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
+      <dl className="mt-8 space-y-3 border-t border-pearl/10 pt-6 text-sm">
+        <div className="flex justify-between gap-4">
+          <dt className="text-mist">Online changes close</dt>
+          <dd className="text-right text-pearl">{bookingChangeHours("indoor")} hours before</dd>
+        </div>
+        <div className="flex justify-between gap-4">
+          <dt className="text-mist">The Orchid private room</dt>
+          <dd className="text-right text-pearl">{bookingChangeHours("vip")} hours before</dd>
+        </div>
+        <div className="flex justify-between gap-4">
+          <dt className="text-mist">Running late</dt>
+          <dd className="text-right text-pearl">Table held 15 minutes</dd>
+        </div>
+      </dl>
+
+      <p className="mt-6 text-sm text-mist">
+        Changing the party size or experience? Email us at
+        <a href={`mailto:${restaurant.email}`} className="flex min-h-11 w-fit max-w-full items-center break-words text-champagne underline-offset-4 hover:underline">
+          {restaurant.email}
+        </a>
+      </p>
+    </aside>
   );
 }
 
