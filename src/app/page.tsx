@@ -5,6 +5,7 @@ import { FloorAtmosphere } from "@/components/floor-atmosphere";
 import { ParallaxMedia, ParallaxOffset } from "@/components/parallax";
 import { QuickBook } from "@/components/quick-book";
 import { Reveal } from "@/components/reveal";
+import { SunsetPanel } from "@/components/sunset-panel";
 import { SwipeRow } from "@/components/swipe-row";
 import {
   experiences,
@@ -110,7 +111,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="flex flex-col gap-4 border-t border-pearl/15 pt-8 md:flex-row md:flex-wrap md:items-end md:justify-between">
             <div className="min-w-0">
-              <p className="text-xs font-medium tracking-[0.14em] text-champagne uppercase">Three ways to dine</p>
+              <p className="eyebrow-line text-xs font-medium tracking-[0.14em] text-champagne uppercase">Three ways to dine</p>
               <h2 className="mt-2 font-display text-3xl leading-tight text-balance sm:text-5xl">An evening at The Onyx</h2>
             </div>
             <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-0 text-sm sm:gap-x-6">
@@ -167,7 +168,7 @@ export default function Home() {
 
           <Reveal delay={80}>
             <div>
-              <p className="text-xs font-semibold tracking-[0.14em] text-night/55 uppercase">The kitchen</p>
+              <p className="eyebrow-line text-xs font-semibold tracking-[0.14em] text-night/55 uppercase">The kitchen</p>
               <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Chef Laila Okafor</h2>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-night/75">
               Trained in Lyon and Copenhagen before moving to Bangkok in 2019, Laila works directly with twelve Thai
@@ -211,11 +212,11 @@ export default function Home() {
             className="object-cover"
           />
         </ParallaxMedia>
-        <div className="absolute inset-0 -z-10 bg-linear-to-r from-night/92 via-night/65 to-night/20" />
+        <div className="absolute inset-0 -z-10 bg-linear-to-r from-night/92 via-night/60 to-night/35" />
 
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:py-36 lg:px-8">
-          <div className="max-w-lg">
-            <p className="text-xs font-medium tracking-[0.16em] text-amber uppercase">17:50 – 18:20 year-round</p>
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:py-32 lg:grid-cols-[1fr_minmax(0,28rem)] lg:gap-20 lg:px-8 xl:grid-cols-[1fr_minmax(0,30rem)]">
+          <Reveal className="max-w-lg">
+            <p className="eyebrow-line text-xs font-medium tracking-[0.16em] text-amber uppercase">17:50 – 18:20 year-round</p>
             <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Book 17:30 for the sunset</h2>
             <p className="mt-5 text-lg leading-relaxed text-pearl/85">
               Every table faces the western river bend or the Silom skyline. Slots that catch golden hour are marked{" "}
@@ -235,6 +236,10 @@ export default function Home() {
                 Rooms &amp; rooftop guide
               </Link>
             </div>
+          </Reveal>
+
+          <div className="hidden md:block">
+            <SunsetPanel />
           </div>
         </div>
       </section>
@@ -243,7 +248,7 @@ export default function Home() {
       <section className="py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium tracking-[0.14em] text-champagne uppercase">Plan ahead</p>
+            <p className="eyebrow-line text-xs font-medium tracking-[0.14em] text-champagne uppercase">Plan ahead</p>
             <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">
               Everything else for your evening
             </h2>
@@ -296,7 +301,7 @@ export default function Home() {
       <section className="bg-pearl text-night">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-18 sm:py-22 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:px-8">
           <div>
-            <p className="text-xs font-semibold tracking-[0.14em] text-night/55 uppercase">Quick answers</p>
+            <p className="eyebrow-line text-xs font-semibold tracking-[0.14em] text-night/55 uppercase">Quick answers</p>
             <h2 className="mt-2 font-display text-4xl leading-tight sm:text-5xl">Before you book</h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-night/75">
               Everything guests most often ask before heading up to Levels 60–62 — from our smart-casual dress code and

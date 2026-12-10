@@ -148,6 +148,75 @@ body {
   details[open] .faq-answer {
     animation: rise 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
+  /* Photos settle a touch as their card reveals: slow, small, once */
+  .reveal-block img {
+    transform: scale(1.06);
+    transition: transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal-block[data-revealed="true"] img {
+    transform: none;
+  }
+
+  /* Sunset panel: the sun's path draws in, then the sun rises into place and breathes */
+  .sunset-panel .sun-arc {
+    stroke-dashoffset: 0.82;
+  }
+  .sunset-panel .sun-dot {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .sunset-panel[data-revealed="true"] .sun-arc {
+    animation: sun-arc-draw 1600ms cubic-bezier(0.45, 0, 0.2, 1) 250ms both;
+  }
+  .sunset-panel[data-revealed="true"] .sun-dot {
+    animation:
+      sun-dot-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 1500ms both,
+      sun-breathe 5s ease-in-out 2400ms infinite;
+  }
+}
+
+@keyframes sun-arc-draw {
+  from { stroke-dashoffset: 0.82; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes sun-dot-in {
+  from { opacity: 0; transform: scale(0.5); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sun-breathe {
+  0%, 100% { opacity: 1; transform: none; }
+  50% { opacity: 0.85; transform: scale(1.06); }
+}
+
+/* A champagne hairline leads section labels; it draws in as the section scrolls into view */
+.eyebrow-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.eyebrow-line::before {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  flex-shrink: 0;
+  background: currentColor;
+  opacity: 0.6;
+  transform-origin: left;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes hairline-draw {
+      from { transform: scaleX(0); }
+      to { transform: none; }
+    }
+    .eyebrow-line::before {
+      animation: hairline-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 90%;
+    }
+  }
 }
 
 .booking-success-ring {
