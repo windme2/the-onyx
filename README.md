@@ -67,7 +67,7 @@ On Vercel the only writable folder is `/tmp`, so the database goes there automat
 
 ## Where things are
 
-- `src/app/`: the homepage, `reserve/` (the booking flow and `manage/`), `menu/`, `experiences/`, `spaces/`, `events/`, `visit/`, the layout, `icon.svg`, `apple-icon.tsx` and `opengraph-image.tsx`
+- `src/app/`: the homepage, `reserve/` (the booking flow and `manage/`), `menu/`, `experiences/`, `spaces/`, `events/`, `visit/`, the layout, the branded `not-found.tsx` and `error.tsx` pages, `icon.svg`, `apple-icon.tsx` and `opengraph-image.tsx`
 - `src/app/api/`: `availability/` (times, the booking calendar and the demo table), `reservations/` (create, `manage/` and `recover/`) and `enquiries/`
 - `src/components/`: one file per piece, including `quick-book` (Find a table), `booking-flow`, `booking-calendar`, `manage-booking`, `menu-browser`, `event-enquiry-form`, the site header and footer, `swipe-row` (cards that swipe sideways on phones and tablets and become a grid on wider screens), `sunset-panel` (the homepage sunset timing panel), and the `reveal` and `parallax` effects
 - `src/lib/data.ts`: the restaurant, experiences, prices, seating areas, menus and allergens, plus the homepage sunset slots and the Manage booking guidance
