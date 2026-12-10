@@ -83,7 +83,15 @@ export function SiteHeader() {
               href="/"
               aria-label={`${restaurant.name}, home`}
               aria-current={onHome ? "page" : undefined}
-              onClick={() => setOpen(false)}
+              onClick={(event) => {
+                setOpen(false);
+                // Already home: glide back to the top instead of a no-op navigation
+                if (onHome) {
+                  event.preventDefault();
+                  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+                }
+              }}
               className="shrink-0"
             >
               <Logo />
@@ -130,7 +138,7 @@ export function SiteHeader() {
                   pathname === "/reserve"
                     ? "border border-champagne/60 bg-champagne/15 text-champagne"
                     : "bg-champagne text-night hover:bg-champagne-2"
-                } ${onHome ? "inline-flex" : "hidden"}`}
+                } ${onHome || open ? "inline-flex" : "hidden"}`}
               >
                 Book a table
               </Link>
@@ -177,22 +185,15 @@ export function SiteHeader() {
               );
             })}
 
-            <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
-              <Link
-                href="/reserve"
-                onClick={() => setOpen(false)}
-                className="flex min-h-11 items-center justify-center rounded-full bg-champagne px-5 py-2.5 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
-              >
-                Book a table
-              </Link>
-              <Link
-                href="/reserve/manage"
-                onClick={() => setOpen(false)}
-                className="flex min-h-11 items-center justify-center rounded-full border border-pearl/25 px-5 py-2.5 text-sm text-pearl transition-colors hover:border-pearl"
-              >
-                Manage a booking
-              </Link>
-            </div>
+            {/* "Book a table" lives in the header bar, so the menu only adds Manage */}
+            <Link
+              href="/reserve/manage"
+              aria-current={onManage ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className="mt-6 flex min-h-11 items-center justify-center rounded-full border border-pearl/25 px-5 py-2.5 text-sm text-pearl transition-colors hover:border-pearl"
+            >
+              Manage a booking
+            </Link>
           </nav>
         )}
       </header>
