@@ -17,14 +17,14 @@ export default function SpacesPage() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">
             <div className="rounded-2xl border border-pearl/15 bg-night p-6">
-              <h3 className="font-display text-2xl">Our monsoon-season promise</h3>
+              <h2 className="font-display text-2xl">Our monsoon-season promise</h2>
               <p className="mt-2.5 text-sm leading-relaxed text-pearl/80">
                 Every Riverside Terrace booking has a matching backup table held unbooked inside the Glass Dining Room.
                 If rain rolls across the river mid-evening, our team moves your table seamlessly indoors.
               </p>
             </div>
             <div className="rounded-2xl border border-pearl/15 bg-night p-6">
-              <h3 className="font-display text-2xl">Hosting more than 14 guests?</h3>
+              <h2 className="font-display text-2xl">Hosting more than 14 guests?</h2>
               <p className="mt-2.5 text-sm leading-relaxed text-pearl/80">
                 For celebrations of 15 to 120 guests, we open the private Level 60 River Salon or arrange a full-floor
                 takeover of Level 61 and the Sky Deck.

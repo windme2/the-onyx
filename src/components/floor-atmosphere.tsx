@@ -26,6 +26,7 @@ export function FloorAtmosphere({ asHero = false }: { asHero?: boolean }) {
     : floors.findIndex(({ level }) => level === (linkedSpace?.level ?? 61));
   const { level, spaces, backdrop } = floors[activeIndex];
   const HeadingTag = asHero ? "h1" : "h2";
+  const CardHeading = asHero ? "h2" : "h3";
 
   const swipe = !asHero && spaces.length > 1;
 
@@ -53,7 +54,7 @@ export function FloorAtmosphere({ asHero = false }: { asHero?: boolean }) {
         </div>
 
         <div className="flex grow flex-col p-5 sm:p-6">
-          <h3 className="font-display text-2xl leading-tight sm:text-3xl">{space.name}</h3>
+          <CardHeading className="font-display text-2xl leading-tight sm:text-3xl">{space.name}</CardHeading>
           <p className="mt-3 text-sm leading-relaxed text-pearl/85">{space.description}</p>
 
           <dl className="mt-4 grid gap-3 border-t border-pearl/12 pt-4 text-sm">
