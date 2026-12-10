@@ -52,7 +52,8 @@ export default function Home() {
   return (
     <>
       {/* Hero with subtle parallax river backdrop & pill action buttons */}
-      <section className="relative isolate overflow-hidden">
+      {/* Pulled up under the clear home header, so the photo runs to the top of the screen */}
+      <section className="relative isolate -mt-[var(--site-header-height)] overflow-hidden">
         <ParallaxMedia className="absolute inset-0 -z-10" strength={34}>
           <Image
             src="/onyx-river-dining.webp"
@@ -67,12 +68,17 @@ export default function Home() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-linear-to-b from-night/85 via-night/35 to-night/75 md:from-night/20 md:via-transparent md:to-night/80"
         />
+        {/* Keeps the clear header's links legible over the brightest part of the photo */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 -z-10 h-[calc(var(--site-header-height)+4rem)] bg-linear-to-b from-night/70 to-transparent"
+        />
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 hidden bg-linear-to-r from-night/75 via-night/35 to-transparent md:block"
         />
 
-        <div className="relative mx-auto min-h-[29rem] max-w-7xl px-5 pt-10 pb-16 sm:px-8 sm:pt-12 sm:pb-24 md:min-h-[32rem] md:pt-14 md:pb-28 lg:min-h-[37rem] lg:pt-16">
+        <div className="relative mx-auto min-h-[calc(29rem+var(--site-header-height))] max-w-7xl px-5 pt-[calc(var(--site-header-height)+2.5rem)] pb-16 sm:px-8 sm:pt-[calc(var(--site-header-height)+3rem)] sm:pb-24 md:min-h-[calc(32rem+var(--site-header-height))] md:pt-[calc(var(--site-header-height)+3.5rem)] md:pb-28 lg:min-h-[calc(37rem+var(--site-header-height))] lg:pt-[calc(var(--site-header-height)+4rem)]">
           <p className="rise text-xs font-medium tracking-[0.16em] text-champagne uppercase sm:text-sm">
             Levels 60–62 · Chao Phraya River, Bangkok
           </p>

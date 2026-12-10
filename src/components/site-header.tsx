@@ -50,10 +50,40 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
+  const progressBar = useRef<HTMLSpanElement>(null);
+  const [scrolled, setScrolled] = useState(false);
   const onReserve = pathname.startsWith("/reserve");
   const onManage = pathname.startsWith("/reserve/manage");
   const onHome = pathname === "/";
   const onMenu = pathname.startsWith("/menu");
+
+  // Home only: the header sits clear over the hero until the page moves, and a hairline on its
+  // bottom edge tracks how far down the page you are.
+  useEffect(() => {
+    if (!onHome) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrolled(window.scrollY > 8);
+      if (progressBar.current) {
+        progressBar.current.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [onHome]);
+
+  const clear = onHome && !scrolled && !open;
 
   useEffect(() => {
     if (!open) return;
@@ -76,8 +106,26 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={`sticky top-0 bg-night/90 backdrop-blur-lg ${open ? "z-50" : "z-40"}`}>
-        <div className="flex h-[var(--site-header-height)] border-b border-pearl/10">
+      <header
+        className={`sticky top-0 transition-[background-color,backdrop-filter] duration-500 ease-out ${
+          clear ? "bg-transparent" : "bg-night/90 backdrop-blur-lg"
+        } ${open ? "z-50" : "z-40"}`}
+      >
+        <div
+          className={`relative flex h-[var(--site-header-height)] border-b transition-colors duration-500 ease-out ${
+            clear ? "border-transparent" : "border-pearl/10"
+          }`}
+        >
+          {onHome && (
+            <span
+              ref={progressBar}
+              aria-hidden="true"
+              style={{ transform: "scaleX(0)" }}
+              className={`pointer-events-none absolute inset-x-0 -bottom-px h-0.5 origin-left bg-linear-to-r from-champagne/40 via-champagne to-champagne-2 transition-opacity duration-500 ${
+                clear ? "opacity-0" : "opacity-100"
+              }`}
+            />
+          )}
           <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
             <Link
               href="/"
