@@ -272,3 +272,11 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* A swiping row scrolls sideways and so clips vertically: hold parallax cards still until it becomes a grid */
+@media (width < 64rem) {
+  [data-swipe-until="lg"] .parallax-offset-track {
+    animation: none !important;
+    transform: none !important;
+  }
+}

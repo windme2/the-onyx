@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState, useSyncExternalStore } from "react";
 import { floorAtmospheres, spaceSpecs, thb, zones } from "@/lib/data";
+import { SwipeRow } from "./swipe-row";
 
 const floors = ([60, 61, 62] as const).map((level) => {
   const spaces = floorAtmospheres.filter((space) => space.level === level);
@@ -25,6 +26,88 @@ export function FloorAtmosphere({ asHero = false }: { asHero?: boolean }) {
     : floors.findIndex(({ level }) => level === (linkedSpace?.level ?? 61));
   const { level, spaces, backdrop } = floors[activeIndex];
   const HeadingTag = asHero ? "h1" : "h2";
+
+  const swipe = !asHero && spaces.length > 1;
+
+  function renderCard(space: (typeof spaces)[number]) {
+    const zone = asHero ? zones.find(({ id }) => id === space.id) : undefined;
+    const spec = zone && spaceSpecs[zone.id];
+
+    return (
+      <article
+        key={space.id}
+        id={asHero ? space.id : undefined}
+        className={`w-full scroll-mt-24 overflow-hidden rounded-2xl border border-pearl/18 bg-night/80 shadow-xl ${spaces.length === 1 ? "md:grid md:grid-cols-[2fr_3fr]" : "flex flex-col"}`}
+      >
+        <div className={`relative aspect-[16/10] overflow-hidden ${spaces.length === 1 ? "md:aspect-auto" : ""}`}>
+          <Image
+            src={space.image}
+            alt={space.imageAlt}
+            fill
+            sizes={spaces.length === 1 ? "(max-width: 767px) 100vw, 40vw" : "(max-width: 767px) 100vw, 33vw"}
+            className="object-cover"
+          />
+          <span className={`absolute top-3 left-3 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-sm ${space.accentPill}`}>
+            {space.moodLabel}
+          </span>
+        </div>
+
+        <div className="flex grow flex-col p-5 sm:p-6">
+          <h3 className="font-display text-2xl leading-tight sm:text-3xl">{space.name}</h3>
+          <p className="mt-3 text-sm leading-relaxed text-pearl/85">{space.description}</p>
+
+          <dl className="mt-4 grid gap-3 border-t border-pearl/12 pt-4 text-sm">
+            <div>
+              <dt className="text-xs text-mist">Menus served</dt>
+              <dd className="mt-1 text-pearl/95">{space.menus}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-mist">Capacity</dt>
+              <dd className="mt-1 text-pearl/95">{space.capacity}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-mist">Setting</dt>
+              <dd className="mt-1 text-pearl/95">{space.climate}</dd>
+            </div>
+            {spec && (
+              <>
+                <div>
+                  <dt className="text-xs text-mist">View</dt>
+                  <dd className="mt-1 text-pearl/95">{spec.orientation}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-mist">Best suited for</dt>
+                  <dd className="mt-1 text-pearl/95">{spec.bestFor}</dd>
+                </div>
+              </>
+            )}
+          </dl>
+
+          {zone?.minimumSpend && zone.depositRate ? (
+            <p className="mt-4 text-sm text-champagne">
+              {Math.round(zone.depositRate * 100)}% deposit on the {thb(zone.minimumSpend)} minimum spend.
+            </p>
+          ) : null}
+          <div className="mt-auto flex flex-wrap gap-2 pt-5">
+            <Link
+              href={space.primaryHref}
+              className="inline-flex min-h-11 items-center rounded-full bg-champagne px-4 py-2 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
+            >
+              {space.primaryLabel}
+            </Link>
+            {!(asHero && space.secondaryHref.startsWith("/spaces#")) && (
+              <Link
+                href={space.secondaryHref}
+                className="inline-flex min-h-11 items-center rounded-full border border-pearl/30 px-4 py-2 text-sm text-pearl transition-colors hover:border-pearl"
+              >
+                {space.secondaryLabel}
+              </Link>
+            )}
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   useEffect(() => {
     if (linkedSpace && selection?.hash !== hash) {
@@ -111,87 +194,17 @@ export function FloorAtmosphere({ asHero = false }: { asHero?: boolean }) {
           role="tabpanel"
           aria-labelledby={`${id}-tab-${level}`}
           tabIndex={0}
-          className={`mt-6 grid gap-4 ${spaces.length > 1 ? "md:grid-cols-3" : ""}`}
+          className={`mt-6 ${swipe ? "" : `grid gap-4 ${spaces.length > 1 ? "md:grid-cols-3" : ""}`}`}
         >
-          {spaces.map((space) => {
-            const zone = asHero ? zones.find(({ id }) => id === space.id) : undefined;
-            const spec = zone && spaceSpecs[zone.id];
-
-            return (
-              <article
-                key={space.id}
-                id={asHero ? space.id : undefined}
-                className={`scroll-mt-24 overflow-hidden rounded-2xl border border-pearl/18 bg-night/80 shadow-xl ${spaces.length === 1 ? "md:grid md:grid-cols-[2fr_3fr]" : "flex flex-col"}`}
-              >
-                <div className={`relative aspect-[16/10] overflow-hidden ${spaces.length === 1 ? "md:aspect-auto" : ""}`}>
-                  <Image
-                    src={space.image}
-                    alt={space.imageAlt}
-                    fill
-                    sizes={spaces.length === 1 ? "(max-width: 767px) 100vw, 40vw" : "(max-width: 767px) 100vw, 33vw"}
-                    className="object-cover"
-                  />
-                  <span className={`absolute top-3 left-3 rounded-full border px-3 py-1 text-xs font-medium backdrop-blur-sm ${space.accentPill}`}>
-                    {space.moodLabel}
-                  </span>
-                </div>
-
-                <div className="flex grow flex-col p-5 sm:p-6">
-                  <h3 className="font-display text-2xl leading-tight sm:text-3xl">{space.name}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-pearl/85">{space.description}</p>
-
-                  <dl className="mt-4 grid gap-3 border-t border-pearl/12 pt-4 text-sm">
-                    <div>
-                      <dt className="text-xs text-mist">Menus served</dt>
-                      <dd className="mt-1 text-pearl/95">{space.menus}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-mist">Capacity</dt>
-                      <dd className="mt-1 text-pearl/95">{space.capacity}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-xs text-mist">Setting</dt>
-                      <dd className="mt-1 text-pearl/95">{space.climate}</dd>
-                    </div>
-                    {spec && (
-                      <>
-                        <div>
-                          <dt className="text-xs text-mist">View</dt>
-                          <dd className="mt-1 text-pearl/95">{spec.orientation}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-xs text-mist">Best suited for</dt>
-                          <dd className="mt-1 text-pearl/95">{spec.bestFor}</dd>
-                        </div>
-                      </>
-                    )}
-                  </dl>
-
-                  {zone?.minimumSpend && zone.depositRate ? (
-                    <p className="mt-4 text-sm text-champagne">
-                      {Math.round(zone.depositRate * 100)}% deposit on the {thb(zone.minimumSpend)} minimum spend.
-                    </p>
-                  ) : null}
-                  <div className="mt-auto flex flex-wrap gap-2 pt-5">
-                    <Link
-                      href={space.primaryHref}
-                      className="inline-flex min-h-11 items-center rounded-full bg-champagne px-4 py-2 text-sm font-medium text-night transition-colors hover:bg-champagne-2"
-                    >
-                      {space.primaryLabel}
-                    </Link>
-                    {!(asHero && space.secondaryHref.startsWith("/spaces#")) && (
-                      <Link
-                        href={space.secondaryHref}
-                        className="inline-flex min-h-11 items-center rounded-full border border-pearl/30 px-4 py-2 text-sm text-pearl transition-colors hover:border-pearl"
-                      >
-                        {space.secondaryLabel}
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+          {swipe ? (
+            <SwipeRow
+              label={`Spaces on Level ${level}`}
+              until="lg"
+              items={spaces.map((space) => ({ key: space.id, node: renderCard(space) }))}
+            />
+          ) : (
+            spaces.map(renderCard)
+          )}
         </div>
       </div>
     </section>

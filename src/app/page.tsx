@@ -5,6 +5,7 @@ import { FloorAtmosphere } from "@/components/floor-atmosphere";
 import { ParallaxMedia, ParallaxOffset } from "@/components/parallax";
 import { QuickBook } from "@/components/quick-book";
 import { Reveal } from "@/components/reveal";
+import { SwipeRow } from "@/components/swipe-row";
 import {
   experiences,
   homeFaqs,
@@ -128,15 +129,21 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 lg:mt-10 lg:grid-cols-3">
-            {experiences.map((experience, idx) => (
-              <Reveal key={experience.id} delay={idx * 90} className="min-w-0">
-                <ParallaxOffset direction={idx === 1 ? "down" : "up"}>
-                  <ExperienceSummaryCard experience={experience} />
-                </ParallaxOffset>
-              </Reveal>
-            ))}
-          </div>
+          <SwipeRow
+            label="Three ways to dine"
+            until="lg"
+            className="mt-8 lg:mt-10"
+            items={experiences.map((experience, idx) => ({
+              key: experience.id,
+              node: (
+                <Reveal delay={idx * 90} className="flex min-w-0 flex-1">
+                  <ParallaxOffset direction={idx === 1 ? "down" : "up"} className="flex flex-1">
+                    <ExperienceSummaryCard experience={experience} />
+                  </ParallaxOffset>
+                </Reveal>
+              ),
+            }))}
+          />
         </div>
       </section>
 
@@ -246,36 +253,42 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {exploreCards.map((card, idx) => (
-              <Reveal key={card.href} delay={idx * 90} className="flex">
-                <Link
-                  href={card.href}
-                  className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-pearl/15 bg-night-2 transition-all duration-300 hover:-translate-y-1 hover:border-champagne/50 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)]"
-                >
-                  <div className="relative aspect-[16/10] overflow-hidden">
-                    <Image
-                      src={card.image}
-                      alt={card.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                    <span className="absolute top-3.5 left-3.5 rounded-full bg-night/75 px-3 py-1 text-xs text-pearl/90 backdrop-blur-xs">
-                      {card.eyebrow}
-                    </span>
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-2xl transition-colors group-hover:text-champagne">{card.title}</h3>
-                    <p className="mt-2.5 flex-1 text-sm leading-relaxed text-pearl/75">{card.body}</p>
-                    <span className="mt-5 inline-flex items-center text-sm font-medium text-champagne underline-offset-4 group-hover:underline">
-                      {card.cta}
-                    </span>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
-          </div>
+          <SwipeRow
+            label="Plan ahead"
+            until="md"
+            className="mt-12"
+            items={exploreCards.map((card, idx) => ({
+              key: card.href,
+              node: (
+                <Reveal delay={idx * 90} className="flex min-w-0 flex-1">
+                  <Link
+                    href={card.href}
+                    className="group flex flex-1 flex-col overflow-hidden rounded-2xl border border-pearl/15 bg-night-2 transition-all duration-300 hover:-translate-y-1 hover:border-champagne/50 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)]"
+                  >
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={card.image}
+                        alt={card.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 84vw, 33vw"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                      <span className="absolute top-3.5 left-3.5 rounded-full bg-night/75 px-3 py-1 text-xs text-pearl/90 backdrop-blur-xs">
+                        {card.eyebrow}
+                      </span>
+                    </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <h3 className="font-display text-2xl transition-colors group-hover:text-champagne">{card.title}</h3>
+                      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-pearl/75">{card.body}</p>
+                      <span className="mt-5 inline-flex items-center text-sm font-medium text-champagne underline-offset-4 group-hover:underline">
+                        {card.cta}
+                      </span>
+                    </div>
+                  </Link>
+                </Reveal>
+              ),
+            }))}
+          />
         </div>
       </section>
 
@@ -322,7 +335,7 @@ function ExperienceSummaryCard({ experience }: { experience: Experience }) {
   const seating = zones.find((zone) => zone.id === pick.zone)!;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-pearl/15 bg-night-2 transition-all duration-300 hover:-translate-y-1 hover:border-champagne/40 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)]">
+    <article className="group flex h-full w-full flex-col overflow-hidden rounded-2xl border border-pearl/15 bg-night-2 transition-all duration-300 hover:-translate-y-1 hover:border-champagne/40 hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.85)]">
       <div className="relative aspect-[16/10] overflow-hidden">
         <Image
           src={experience.image}
