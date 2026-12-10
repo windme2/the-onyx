@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { markPaths } from "@/lib/brand";
 import { restaurant, siteNav } from "@/lib/data";
 
 export function Logo() {
@@ -11,22 +12,24 @@ export function Logo() {
       <svg
         viewBox="0 0 28 28"
         fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden="true"
         className="size-6 shrink-0 text-champagne"
       >
         <path
-          d="M14 2.25 24 8.25v11.5L14 25.75 4 19.75V8.25L14 2.25Z"
+          d={markPaths.outer}
           stroke="currentColor"
           strokeWidth="1.35"
         />
         <path
-          d="M14 6.5 20 10.2v7.6L14 21.5l-6-3.7v-7.6L14 6.5Z"
+          d={markPaths.inner}
           stroke="currentColor"
           strokeOpacity="0.55"
           strokeWidth="1"
         />
         <path
-          d="M14 2.25v4.25m0 15v4.25M4 8.25l4 1.95m12 7.6 4 1.95M24 8.25l-4 1.95m-12 7.6-4 1.95"
+          d={markPaths.spokes}
           stroke="currentColor"
           strokeOpacity="0.45"
           strokeWidth="0.9"

@@ -1,6 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { markPaths } from "@/lib/brand";
 import { restaurant } from "@/lib/data";
 
 export const alt = `${restaurant.name} | Rooftop dining across ${restaurant.floors}, Bangkok`;
@@ -34,8 +35,8 @@ export default async function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "72px 80px", position: "relative", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <svg width="56" height="56" viewBox="0 0 28 28" fill="none">
-              <path d="M14 2.25 24 8.25v11.5L14 25.75 4 19.75V8.25L14 2.25Z" stroke="#cdb185" strokeWidth="1.35" />
-              <path d="M14 6.5 20 10.2v7.6L14 21.5l-6-3.7v-7.6L14 6.5Z" stroke="#cdb185" strokeOpacity="0.55" strokeWidth="1" />
+              <path d={markPaths.outer} strokeLinejoin="round" stroke="#cdb185" strokeWidth="1.35" />
+              <path d={markPaths.inner} strokeLinejoin="round" stroke="#cdb185" strokeOpacity="0.55" strokeWidth="1" />
             </svg>
             <span style={{ fontFamily: "Bodoni Moda", fontSize: 52, color: "#ffffff" }}>{restaurant.name}</span>
           </div>
